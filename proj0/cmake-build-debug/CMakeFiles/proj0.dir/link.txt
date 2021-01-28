@@ -1,0 +1,1 @@
+/usr/bin/c++  -g   CMakeFiles/proj0.dir/driver.cpp.o CMakeFiles/proj0.dir/puzzle.cpp.o  -o proj0 

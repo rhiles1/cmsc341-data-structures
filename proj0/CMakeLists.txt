@@ -3,4 +3,4 @@ project(proj0)
 
 set(CMAKE_CXX_STANDARD 14)
 
-add_executable(proj0 main.cpp)
+add_executable(proj0 driver.cpp puzzle.cpp)
