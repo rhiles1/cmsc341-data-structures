@@ -1,3 +1,0 @@
-/mnt/c/Users/rhile/Desktop/341sp20/proj0/cmake-build-debug/CMakeFiles/rebuild_cache.dir
-/mnt/c/Users/rhile/Desktop/341sp20/proj0/cmake-build-debug/CMakeFiles/proj0.dir
-/mnt/c/Users/rhile/Desktop/341sp20/proj0/cmake-build-debug/CMakeFiles/edit_cache.dir
