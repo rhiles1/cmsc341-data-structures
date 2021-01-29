@@ -1,32 +1,66 @@
 #include "puzzle.h"
 Puzzle::Puzzle(int size){
-    // *************************************
-    // Implement the alternative constructor
-    // *************************************
+    m_size = size;
+    makeMem();
+    fill();
 }
+
 Puzzle::~Puzzle(){
     clear();
 }
+
 void Puzzle::clear(){
-    // ***************************
-    // Implement clear() function
-    // ***************************
+    if(m_size > 0){
+        for (int i = 0; i < m_size; ++i) {
+            delete[] m_table[i];
+        }
+        delete[] m_table;
+    }
+    m_size = 0;
 }
+
 void Puzzle::makeMem(){
-    // ****************************
-    // Implement makeMem() function
-    // ****************************
+    if(m_size > 0){
+        m_table = new char * [m_size];
+        for (int i = 0; i < m_size; ++i) {
+            m_table[i] = new char[m_size];
+        }
+    }
 }
+
 Puzzle::Puzzle(const Puzzle& rhs){
-    // ***************************
-    // Implement copy constructor
-    // ***************************
+    m_size = rhs.m_size;
+    makeMem();
+    int i=0;
+    int j=0;
+    while(i<m_size){
+        while(j<m_size){
+            m_table[i][j] = rhs.m_table[i][j];//find a random char from the chars list
+            j++;
+        }
+        j=0;
+        i++;
+    }
 }
+
 const Puzzle& Puzzle::operator=(const Puzzle& rhs){
-    // *****************************
-    // Implement assignment operator
-    // *****************************
+    if(&rhs != this){
+        clear();
+        m_size = rhs.m_size;
+        makeMem();
+        int i=0;
+        int j=0;
+        while(i<m_size){
+            while(j<m_size){
+                m_table[i][j] = rhs.m_table[i][j];//find a random char from the chars list
+                j++;
+            }
+            j=0;
+            i++;
+        }
+    }
 }
+
 void Puzzle::dump(){
     if (m_size > 0){
         int i=0;
@@ -43,6 +77,7 @@ void Puzzle::dump(){
         cout << endl;
     }
 }
+
 void Puzzle::fill(){
     srand(time(NULL));//create the seed value using the current time
     int i=0;

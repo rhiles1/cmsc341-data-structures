@@ -1,3 +1,24 @@
+//#include "puzzle.h"
+//
+//int main() {
+//    Puzzle p1(10);
+//    Puzzle p2(p1);
+//    p1.dump();
+//    p2.dump();
+//    Puzzle p3(10);
+//    p3 = p1;
+//    cout << "p1: " << endl;
+//    p1.dump();
+//    cout << "p2: " << endl;
+//    p2.dump();
+//    cout << "p3: " << endl;
+//    p3.dump();
+//
+//    int i = 0;
+//
+//}
+
+
 #include "puzzle.h"
 
 class Tester{//this is your tester class, you add your test functions in this class
@@ -91,3 +112,4 @@ void Tester::measureInsertionTime(int numTrials, int N)
         N = N * a;//increase the input size by the scaling factor
     }
 }
+
