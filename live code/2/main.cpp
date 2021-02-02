@@ -1,0 +1,28 @@
+#include <iostream>
+#include <cassert>
+#include "linkedList.h"
+using namespace std;
+
+int main() {
+    LinkedList test1;
+    test1.append(31);
+    test1.append(4324);
+    test1.append(3);
+
+    // Test 1
+    if (test1.get(0) == 31) cout << "test passed!" << endl;
+    else cout << "test failed!" << endl;
+    assert(test1.get(0) == 31);
+
+    // Test 2
+    if (test1.get(1) == 4324) cout << "test passed!" << endl;
+    else cout << "test failed!" << endl;
+    assert(test1.get(1) == 4324);
+
+    // Test 3
+    if (test1.get(2) == 3) cout << "test passed!" << endl;
+    else cout << "test failed!" << endl;
+    assert(test1.get(2) == 3);
+
+    return 0;
+}
