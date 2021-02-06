@@ -1,6 +1,9 @@
 #include "puzzle.h"
 Puzzle::Puzzle(int size){
-    m_size = size;
+    if(size >= 0)
+        m_size = size;
+    else
+        m_size = 0;
     makeMem();
     fill();
 }

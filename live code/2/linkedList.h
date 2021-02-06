@@ -1,5 +1,7 @@
 #ifndef LISTS_LINKEDLIST_H
 #define LISTS_LINKEDLIST_H
+#include <stdexcept>
+
 class LinkedList;
 class Node {
 private:
@@ -9,6 +11,11 @@ private:
     int data;
     Node* next;
 };
+
+Node::Node(int newData) {
+    data = newData;
+}
+
 class LinkedList {
 public:
     LinkedList();
@@ -35,6 +42,9 @@ LinkedList::LinkedList() {
 int LinkedList::get(int index) {
     Node * currNode = head;
     for (int i = 0; i < index; ++i) {
+        if(currNode == nullptr){
+            throw std::out_of_range("Index out of range");
+        }
         currNode = currNode->next;
     }
     return currNode->data;
@@ -43,19 +53,37 @@ int LinkedList::get(int index) {
 void LinkedList::insert(int value, int index) {
     Node * newNode = new Node(value);
 
-    if(head == nullptr){
+    if(head == nullptr){ // start case
         head = newNode;
         tail = newNode;
     }
     else{
         Node * currNode = head;
-        for (int i = 0; i < index; ++i) {
+        for (int i = 0; i < index - 1; ++i) {
+            if(currNode == nullptr){
+                throw std::out_of_range("Index out of range");
+            }
             currNode = currNode->next;
         }
+        if(index == 0){ // head case
+            newNode->next = head;
+            head = newNode;
+        }
+        if(currNode == tail){ // tail case
+            currNode->next = newNode;
+            tail = newNode;
+        }
+        else{ // middle case
+            Node * tempNode = currNode->next;
+            currNode->next = newNode;
+            newNode->next = tempNode;
+        }
 
-        currNode->next = newNode;
-        tail = newNode;
     }
+}
+
+LinkedList::~LinkedList() {
+
 }
 
 #endif //LISTS_LINKEDLIST_H

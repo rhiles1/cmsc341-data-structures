@@ -25,6 +25,8 @@ class Tester{//this is your tester class, you add your test functions in this cl
 public:
     bool testCopyConstructor(const Puzzle& puzzle);
     void measureInsertionTime(int numTrials, int N);
+
+    bool testAssignmentOperator(const Puzzle& puzzle);
 };
 
 int main() {
@@ -71,6 +73,34 @@ int main() {
         p1.dump();
         cout << endl;
     }
+    {
+        // test deep copy, object with many members
+        Puzzle p1(1000);
+        cout << "Test case, Assignment Operator: same members, same size, different pointers (deep copy):" << endl;
+        if (tester.testAssignmentOperator(p1)) cout << "Assignment Operator passed!" << endl;
+        else cout << "Assignment Operator failed!" << endl;
+    }
+    {
+        //test the edge case, object with 1 member
+        cout << "\nTest case, Assignment Operator: 1 member:" << endl;
+        Puzzle p1(1);
+        if (tester.testAssignmentOperator(p1)) cout << "Assignment Operator passed!" << endl;
+        else cout << "Assignment Operator failed!" << endl;
+    }
+    {
+        //test the edge case, 0 member, i.e. empty object
+        cout << "\nTest case, Assignment Operator: zero members:" << endl;
+        Puzzle p1(0);
+        if (tester.testAssignmentOperator(p1)) cout << "Assignment Operator passed!" << endl;
+        else cout << "Assignment Operator failed!" << endl;
+    }
+    {
+        //test the user error case, creating object with table zise less than 0
+        cout << "\nTest case, Assignment Operator: table size less than 0:" << endl;
+        Puzzle p1(-10);
+        if (tester.testAssignmentOperator(p1)) cout << "Assignment Operator passed!" << endl;
+        else cout << "Assignment Operator failed!" << endl;
+    }
     return 0;
 }
 
@@ -91,9 +121,10 @@ bool Tester::testCopyConstructor(const Puzzle& puzzle){
         }
         return true;
     }
-        //everthing else
+    // everything else
     else return false;
 }
+
 void Tester::measureInsertionTime(int numTrials, int N)
 {
     //Measuring the efficiency of insertion algorithm with system clock ticks
@@ -113,3 +144,26 @@ void Tester::measureInsertionTime(int numTrials, int N)
     }
 }
 
+bool Tester::testAssignmentOperator(const Puzzle &puzzle) {
+    Puzzle copy(10);
+    copy = puzzle;
+
+    // test empty object
+    if (puzzle.m_size == 0 && copy.m_size == 0) return true;
+
+    // test deep copy => the case that sizes are the same and the table pointers are not the same
+    else if (puzzle.m_size == copy.m_size && puzzle.m_table != copy.m_table){
+        for (int i=0;i<puzzle.m_size;i++){
+            for (int j=0;j<puzzle.m_size;j++)
+            {
+                if ((puzzle.m_table[i][j] != copy.m_table[i][j]) || //check the value
+                    (puzzle.m_table[i] == copy.m_table[i])){        //check the ith pointer
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+    // everything else
+    else return false;
+}
