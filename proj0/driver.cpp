@@ -85,8 +85,6 @@ int main() {
         tester.measureCopyConstructorTime(M, N);
     }
 
-    // TODO: Make output strings
-
     return 0;
 }
 
