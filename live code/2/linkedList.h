@@ -39,15 +39,12 @@ LinkedList::LinkedList() {
     tail = nullptr;
 }
 
-int LinkedList::get(int index) {
-    Node * currNode = head;
-    for (int i = 0; i < index; ++i) {
-        if(currNode == nullptr){
-            throw std::out_of_range("Index out of range");
-        }
-        currNode = currNode->next;
-    }
-    return currNode->data;
+LinkedList::~LinkedList() {
+
+}
+
+void LinkedList::append(int value) {
+
 }
 
 void LinkedList::insert(int value, int index) {
@@ -82,7 +79,18 @@ void LinkedList::insert(int value, int index) {
     }
 }
 
-LinkedList::~LinkedList() {
+int LinkedList::get(int index) {
+    Node * currNode = head;
+    for (int i = 0; i < index; ++i) {
+        if(currNode == nullptr){
+            throw std::out_of_range("Index out of range");
+        }
+        currNode = currNode->next;
+    }
+    return currNode->data;
+}
+
+void LinkedList::remove(int index) {
 
 }
 

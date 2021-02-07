@@ -1,4 +1,5 @@
 #include "puzzle.h"
+
 Puzzle::Puzzle(int size){
     if(size >= 0)
         m_size = size;
@@ -61,6 +62,9 @@ const Puzzle& Puzzle::operator=(const Puzzle& rhs){
             j=0;
             i++;
         }
+    }
+    else{
+        throw std::runtime_error("Can't self assign!");
     }
 }
 
