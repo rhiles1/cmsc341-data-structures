@@ -1,0 +1,16 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/mnt/c/Users/rhile/Desktop/341spring21/live code/3/Queue.h
+
+/mnt/c/Users/rhile/Desktop/341spring21/live code/3/main.cpp
+iostream
+-
+Queue.h
+/mnt/c/Users/rhile/Desktop/341spring21/live code/3/Queue.h
+
