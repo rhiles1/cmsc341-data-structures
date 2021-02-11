@@ -31,7 +31,7 @@ public:
 
     void remove(int index);
 
-    void reverse(); // still need to implement
+    void reverse();
 
 private:
     Node * head, * tail;
@@ -73,10 +73,10 @@ void LinkedList::insert(int value, int index) {
     else{
         Node * currNode = head;
         for (int i = 0; i < index - 1; ++i) { // gives use the node before the index
-            if(currNode == nullptr){
+            currNode = currNode->next;
+            if(currNode == nullptr){ // need to check after node has been incremented bc this is the node before the new one
                 throw std::out_of_range("Index out of range");
             }
-            currNode = currNode->next;
         }
         if(index == 0){ // head case
             Node * newNode = new Node(value);
@@ -113,10 +113,10 @@ void LinkedList::remove(int index) {
     if(head != nullptr){ // guards against empty list w/ index != 0
         Node * currNode = head;
         for (int i = 0; i < index - 1; ++i) { // gives use the node before the index
-            if(currNode == nullptr){
+            currNode = currNode->next;
+            if(currNode == nullptr){ // need to check after node has been incremented bc this is the node before the new one
                 throw std::out_of_range("Index out of range");
             }
-            currNode = currNode->next;
         }
         if(index == 0){ // head case
             head = currNode->next;
@@ -128,6 +128,9 @@ void LinkedList::remove(int index) {
             currNode->next = nullptr;
         }
         else{ // middle case
+            if(currNode->next == nullptr){ // guards against non-empty list w/ index = 1
+                throw std::out_of_range("Index out of range");
+            }
             Node * tempNode = currNode->next;
             currNode->next = currNode->next->next;
             delete tempNode;
