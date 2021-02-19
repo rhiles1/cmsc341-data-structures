@@ -189,6 +189,31 @@ int main() {
             cout << "test passed!" << endl;
         }
     }
+    { // #7.a
+//        int * ptrOg = (int *) 0x55555556cf40;
+//        *ptrOg = 55;
+//        int j = 0;
+//        int * ptr = (int *) 0x55555556cf40;
+//        *ptr = 0;
+//        int i = 0;
+    }
+    { // #7.b
+//        int capacity = 5;
+//        int * data = new int[5];
+//        for (int i = 0; i < capacity; i++) {
+//            data[i] = i;
+//        }
+//
+//        int * tmp = new int[2 * capacity];
+//        for (int i = 0; i < capacity; i++) {
+//            tmp[i] = data[i] ;
+//        }
+//        data = tmp;
+//        capacity = 2 * capacity;
+//
+//        delete [] tmp;
+//        delete [] data;
+    }
 
     return 0;
 }

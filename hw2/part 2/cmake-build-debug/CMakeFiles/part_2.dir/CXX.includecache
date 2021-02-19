@@ -1,0 +1,16 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/mnt/c/Users/rhile/Desktop/341spring21/hw2/part 2/BinaryTree.h
+
+/mnt/c/Users/rhile/Desktop/341spring21/hw2/part 2/test.cpp
+iostream
+-
+BinaryTree.h
+/mnt/c/Users/rhile/Desktop/341spring21/hw2/part 2/BinaryTree.h
+

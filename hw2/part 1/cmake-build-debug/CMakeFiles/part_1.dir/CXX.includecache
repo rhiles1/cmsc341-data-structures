@@ -1,0 +1,20 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/mnt/c/Users/rhile/Desktop/341spring21/hw2/part 1/LinkedList.h
+stdexcept
+-
+
+/mnt/c/Users/rhile/Desktop/341spring21/hw2/part 1/test.cpp
+iostream
+-
+assert.h
+-
+LinkedList.h
+/mnt/c/Users/rhile/Desktop/341spring21/hw2/part 1/LinkedList.h
+

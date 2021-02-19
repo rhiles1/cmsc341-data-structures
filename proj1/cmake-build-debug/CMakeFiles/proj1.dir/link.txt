@@ -1,0 +1,1 @@
+/usr/bin/c++  -g   CMakeFiles/proj1.dir/mytest.cpp.o CMakeFiles/proj1.dir/buffer.cpp.o CMakeFiles/proj1.dir/bufferlist.cpp.o  -o proj1 

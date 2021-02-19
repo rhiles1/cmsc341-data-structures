@@ -1,0 +1,16 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/mnt/c/Users/rhile/Desktop/341spring21/live code/4/Stack.cpp
+exception
+-
+Stack.h
+/mnt/c/Users/rhile/Desktop/341spring21/live code/4/Stack.h
+
+/mnt/c/Users/rhile/Desktop/341spring21/live code/4/Stack.h
+

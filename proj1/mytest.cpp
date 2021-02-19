@@ -8,14 +8,21 @@ class Tester{
 };
 int main(){
     { // buffer list tester
-        BufferList test1(5);
-        test1.enqueue(1);
-        test1.enqueue(6);
-        test1.enqueue(4);
-        test1.enqueue(2);
+        BufferList test1(2);
+        for (int i = 0; i < 7; ++i) {
+            test1.enqueue(i);
+        }
+        for (int i = 0; i < 3; ++i) {
+            cout << test1.dequeue() << endl;
+        }
+
+
+
+
         int i = 0;
 
         test1.dump();
+        exit(69);
     }
     { // buffer tester
         Buffer test1(5);

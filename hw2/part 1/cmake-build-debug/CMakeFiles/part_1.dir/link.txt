@@ -1,0 +1,1 @@
+/usr/bin/c++  -g   CMakeFiles/part_1.dir/test.cpp.o  -o part_1 

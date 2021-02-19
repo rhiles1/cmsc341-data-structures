@@ -19,6 +19,11 @@ void Buffer::clear(){
     // it will be handled by linked list,
     // because it is used by linked list
     // ***********************************
+    delete m_buffer;
+    m_start = 0;
+    m_end = 0;
+    m_count = 0;
+    m_capacity = 0;
 }
 
 Buffer::~Buffer(){
@@ -41,13 +46,20 @@ bool Buffer::empty(){
 }
 
 void Buffer::enqueue(int data){
+    if(m_count >= m_capacity){
+        throw overflow_error("Array is already full!!");
+    }
     m_buffer[m_end] = data;
     m_end++;
     m_count++;
 }
 
 int Buffer::dequeue(){
+    if(m_count <= 0){
+        throw overflow_error("Array is already empty!!");
+    }
     int toReturn = m_buffer[m_start];
+    // m_buffer[m_start] = 0;
     m_start++;
     m_count--;
     // delete something here

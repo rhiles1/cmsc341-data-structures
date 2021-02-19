@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CMakeRunConfigurationManager" shouldGenerate="true" shouldDeleteObsolete="true">
+    <generated>
+      <config projectName="part_3" targetName="part_3" />
+    </generated>
+  </component>
+  <component name="CMakeSettings">
+    <configurations>
+      <configuration PROFILE_NAME="Debug" CONFIG_NAME="Debug" ENABLED="true" />
+    </configurations>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="c0fd7e1a-4f90-40a3-9cfe-0904bc284c7d" name="Default Changelist" comment="">
+      <change afterPath="$PROJECT_DIR$/../part 1/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/.idea/.name" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/.idea/deployment.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/.idea/part 1.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/CMakeLists.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/LinkedList.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeCache.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/3.17.5/CMakeCCompiler.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/3.17.5/CMakeCXXCompiler.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/3.17.5/CMakeDetermineCompilerABI_C.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/3.17.5/CMakeDetermineCompilerABI_CXX.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/3.17.5/CMakeSystem.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/3.17.5/CompilerIdC/CMakeCCompilerId.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/3.17.5/CompilerIdC/a.out" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/3.17.5/CompilerIdCXX/CMakeCXXCompilerId.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/3.17.5/CompilerIdCXX/a.out" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/CMakeDirectoryInformation.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/CMakeOutput.log" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/Makefile.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/Makefile2" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/TargetDirectories.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/clion-environment.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/clion-log.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/cmake.check_cache" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/part_1.dir/CXX.includecache" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/part_1.dir/DependInfo.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/part_1.dir/build.make" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/part_1.dir/cmake_clean.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/part_1.dir/depend.internal" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/part_1.dir/depend.make" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/part_1.dir/flags.make" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/part_1.dir/link.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/part_1.dir/progress.make" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/part_1.dir/test.cpp.o" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/CMakeFiles/progress.marks" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/Makefile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/Testing/Temporary/LastTest.log" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/cmake_install.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/part_1" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/cmake-build-debug/part_1.cbp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 1/test.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/.idea/.name" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/.idea/deployment.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/.idea/part 2.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/BinaryTree.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/CMakeLists.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeCache.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/3.17.5/CMakeCCompiler.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/3.17.5/CMakeCXXCompiler.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/3.17.5/CMakeDetermineCompilerABI_C.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/3.17.5/CMakeDetermineCompilerABI_CXX.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/3.17.5/CMakeSystem.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/3.17.5/CompilerIdC/CMakeCCompilerId.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/3.17.5/CompilerIdC/a.out" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/3.17.5/CompilerIdCXX/CMakeCXXCompilerId.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/3.17.5/CompilerIdCXX/a.out" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/CMakeDirectoryInformation.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/CMakeOutput.log" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/Makefile.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/Makefile2" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/TargetDirectories.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/clion-environment.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/clion-log.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/cmake.check_cache" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/part_2.dir/CXX.includecache" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/part_2.dir/DependInfo.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/part_2.dir/build.make" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/part_2.dir/cmake_clean.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/part_2.dir/depend.internal" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/part_2.dir/depend.make" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/part_2.dir/flags.make" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/part_2.dir/link.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/part_2.dir/progress.make" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/part_2.dir/test.cpp.o" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/CMakeFiles/progress.marks" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/Makefile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/Testing/Temporary/LastTest.log" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/cmake_install.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/part_2" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/cmake-build-debug/part_2.cbp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../part 2/test.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeCache.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.17.5/CMakeCCompiler.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.17.5/CMakeCXXCompiler.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.17.5/CMakeDetermineCompilerABI_C.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.17.5/CMakeDetermineCompilerABI_CXX.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.17.5/CMakeSystem.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.17.5/CompilerIdC/CMakeCCompilerId.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.17.5/CompilerIdC/a.out" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.17.5/CompilerIdCXX/CMakeCXXCompilerId.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/3.17.5/CompilerIdCXX/a.out" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/CMakeDirectoryInformation.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/CMakeOutput.log" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/Makefile.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/Makefile2" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/TargetDirectories.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/clion-environment.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/clion-log.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/cmake.check_cache" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/part_3.dir/CXX.includecache" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/part_3.dir/DependInfo.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/part_3.dir/build.make" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/part_3.dir/cmake_clean.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/part_3.dir/depend.internal" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/part_3.dir/depend.make" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/part_3.dir/flags.make" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/part_3.dir/link.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/part_3.dir/main.cpp.o" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/part_3.dir/progress.make" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/progress.marks" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/Makefile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/Testing/Temporary/LastTest.log" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/cmake_install.cmake" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/part_3" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cmake-build-debug/part_3.cbp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../live code/6/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../live code/6/.idea/6.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../live code/6/.idea/deployment.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../live code/6/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../live code/6/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../live code/6/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../live code/6/CMakeLists.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../live code/6/LinkedList.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../live code/6/test.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../live code/2/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../../live code/2/main.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../live code/5/cmake-build-debug/Testing/Temporary/LastTest.log" beforeDir="false" afterPath="$PROJECT_DIR$/../../live code/5/cmake-build-debug/Testing/Temporary/LastTest.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../proj0/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../proj1/buffer.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../../proj1/buffer.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../proj1/bufferlist.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../../proj1/bufferlist.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../proj1/mytest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../../proj1/mytest.cpp" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Debug" />
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="ProjectId" id="1ofIG8TkdXhSTxw3YtkmLTVPzaI" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="true" />
+    <property name="cf.first.check.clang-format" value="false" />
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" PASS_PARENT_ENVS_2="true">
+      <method v="2">
+        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="part_3" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="part_3" TARGET_NAME="part_3" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="part_3" RUN_TARGET_NAME="part_3">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="GradleAppRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" PASS_PARENT_ENVS_2="true">
+      <method v="2">
+        <option name="com.jetbrains.cidr.cpp.gradle.execution.GradleNativeBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="c0fd7e1a-4f90-40a3-9cfe-0904bc284c7d" name="Default Changelist" comment="" />
+      <created>1613671120231</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1613671120231</updated>
+      <workItem from="1613671121582" duration="866000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
