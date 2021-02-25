@@ -5,11 +5,16 @@ Buffer::Buffer(int capacity){
         m_capacity = 0;
     } else {
         m_capacity = capacity;
+        m_buffer = new int[m_capacity];
     }
     m_start = 0;
     m_end = 0;
     m_count = 0;
-    m_buffer = new int[m_capacity];
+}
+
+Buffer::~Buffer(){
+    delete [] m_buffer;
+    clear();
 }
 
 void Buffer::clear(){
@@ -19,15 +24,10 @@ void Buffer::clear(){
     // it will be handled by linked list,
     // because it is used by linked list
     // ***********************************
-    delete m_buffer;
+    m_buffer = nullptr;
     m_start = 0;
     m_end = 0;
     m_count = 0;
-    m_capacity = 0;
-}
-
-Buffer::~Buffer(){
-    clear();
 }
 
 int Buffer::count(){return m_count;}
@@ -35,7 +35,7 @@ int Buffer::count(){return m_count;}
 int Buffer::capacity(){return m_capacity;}
 
 bool Buffer::full(){
-    if (m_count >= capacity()) return true;
+    if (m_count >= m_capacity) return true;
     else return false;
 }
 
@@ -43,14 +43,17 @@ bool Buffer::empty(){
     // **************************
     // Implement empty() function
     // **************************
+    if (m_count <= 0) return true;
+    else return false;
 }
 
 void Buffer::enqueue(int data){
-    if(m_count >= m_capacity){
+    if (m_end >= m_capacity - 1) {
         throw overflow_error("Array is already full!!");
     }
+    if (m_count != 0)
+        m_end++;
     m_buffer[m_end] = data;
-    m_end++;
     m_count++;
 }
 

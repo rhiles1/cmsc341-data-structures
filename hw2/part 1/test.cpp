@@ -2,6 +2,7 @@
 #include <assert.h>
 #include "LinkedList.h"
 using namespace std;
+
 int main() {
     {
         LinkedList<int> list;
@@ -17,7 +18,7 @@ int main() {
             i++;
         }
     }
-    {
+    { // test w/ string
         LinkedList<string> list;
         for (int i = 0; i < 100; ++i) {
             list.prepend(to_string(i));
@@ -28,7 +29,7 @@ int main() {
         int i = 0;
         for (LinkedList<string>::Iterator itr = list.begin(); itr != list.end(); itr++) {
             assert(*itr == to_string(99 - i));
-            cout << *itr << list.get(i) << endl;
+//            cout << *itr << list.get(i) << endl;
             i++;
         }
     }

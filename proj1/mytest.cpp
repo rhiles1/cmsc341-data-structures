@@ -9,20 +9,20 @@ class Tester{
 int main(){
     { // buffer list tester
         BufferList test1(2);
-        for (int i = 0; i < 7; ++i) {
+        for (int i = 0; i < 21; ++i) {
             test1.enqueue(i);
         }
-        for (int i = 0; i < 3; ++i) {
-            cout << test1.dequeue() << endl;
+        test1.dump();
+        try {
+            for (int i = 0; i < 23; ++i) {
+                cout << test1.dequeue() << endl;
+            }
+        }catch (exception e){
+
         }
 
-
-
-
-        int i = 0;
-
-        test1.dump();
-        exit(69);
+        int i = 4;
+        exit(0);
     }
     { // buffer tester
         Buffer test1(5);

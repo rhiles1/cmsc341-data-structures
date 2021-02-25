@@ -14,22 +14,13 @@ BufferList::BufferList(int minBufCapacity){
 }
 
 BufferList::~BufferList(){
-    clear();
+//    clear();
 }
 
 void BufferList::clear(){
-    // *****************************
-    // Implement clear() function
-    // *****************************
-    Buffer * currNode = m_cursor;
-    Buffer * temp = m_cursor;
-
-    while (currNode != nullptr){
-        temp = currNode->m_next;
-        currNode->clear();
-        currNode = temp;
-        m_cursor = nullptr;
-    }
+    m_cursor = nullptr;
+    m_listSize = 0;
+    m_minBufCapacity = 0;
 }
 
 void BufferList::enqueue(const int& data) {
@@ -39,24 +30,23 @@ void BufferList::enqueue(const int& data) {
     // if the current cursor is full we create a new node as cursor then we insert
     // ****************************************************************************
     try {
+        if (m_cursor->full()){
+            Buffer *temp = m_cursor->m_next;
+            Buffer *newBuffer = nullptr;
+            if ((m_cursor->capacity() * INCREASE_FACTOR) <= (m_minBufCapacity * MAX_FACTOR)) {
+                newBuffer = new Buffer(m_cursor->capacity() * INCREASE_FACTOR);
+            } else {
+                newBuffer = new Buffer(m_minBufCapacity);
+            }
+            m_cursor->m_next = newBuffer;
+            m_cursor = newBuffer;
+            m_cursor->m_next = temp;
+            m_listSize++;
+        }
         m_cursor->enqueue(data);
     } catch (exception e){
-        // make new buffer
-        cout << "full!!" << endl;
-        Buffer *temp = m_cursor->m_next;
-        Buffer *newBuffer = nullptr;
-        if ((m_cursor->capacity() * INCREASE_FACTOR) <= (m_minBufCapacity * MAX_FACTOR)) {
-            newBuffer = new Buffer(m_cursor->capacity() * INCREASE_FACTOR);
-        } else {
-            newBuffer = new Buffer(m_minBufCapacity);
-        }
-        m_cursor->m_next = newBuffer;
-        m_cursor = newBuffer;
-        m_cursor->m_next = temp;
-        m_listSize++;
-        m_cursor->enqueue(data);
+        cout << e.what() << endl;
     }
-     // refactor so we catch the exception from Buffer::enqueue(int data) adn that's when we add another node -- try/catch combo.
 }
 
 int BufferList::dequeue() {
@@ -64,19 +54,22 @@ int BufferList::dequeue() {
     // Implement dequeue() function
     // *****************************
     // need to delete old buffer here too
-    try {
-        m_cursor->m_next->dequeue();
-    } catch (exception e) {
-        // delete old buffer
-        cout << "empty!!" << endl;
-        Buffer *temp = m_cursor->m_next;
-        m_cursor->m_next = m_cursor->m_next->m_next;
-        m_listSize--;
-        m_cursor->m_next->dequeue();
-        delete temp; // need to deallocate memory
+    if (m_listSize != 0){
+        try {
+            int toReturn = m_cursor->m_next->dequeue();
+            if (m_cursor->m_next->empty()){
+                Buffer * temp = m_cursor->m_next;
+                m_cursor->m_next = m_cursor->m_next->m_next;
+                m_listSize--;
+                delete temp;
+            }
+            return toReturn;
+        } catch (exception e) {
+            cout << e.what() << endl;
+        }
+    } else {
+        throw underflow_error("Buffer List Empty");
     }
-    // refactor so we catch the exception from Buffer::enqueue(int data) adn that's when we add another node -- try/catch combo. 5
-
 }
 
 BufferList::BufferList(const BufferList & rhs){

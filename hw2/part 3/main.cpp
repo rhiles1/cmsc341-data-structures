@@ -13,7 +13,7 @@ int main() {
         int m = 0;
         int n = 12;
         int finalValue = 0;
-        for (int i = m; i < n; ++i) {
+        for (int i = m; i <= n; i++) {
             finalValue += 1;
         }
         cout << finalValue << endl;

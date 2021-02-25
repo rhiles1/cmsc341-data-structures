@@ -53,8 +53,7 @@ template <class T>
 typename LinkedList<T>::Iterator LinkedList<T>::Iterator::operator++(int ignore) {
     // Implement this
     current = current->m_next;
-    Iterator returnIterator = *this;
-    return returnIterator;
+    return *this;
 }
 
 template <class T>
@@ -125,5 +124,4 @@ typename LinkedList<T>::Iterator LinkedList<T>::end() {
     return Iterator(nullptr);
 }
 
-//TODO: remove typename and check on GL
 #endif //H2_LINKEDLIST_H

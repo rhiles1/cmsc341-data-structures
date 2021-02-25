@@ -18,7 +18,12 @@ Node::Node(int data) {
 }
 
 void Node::preorderDump() {
+    std::cout << m_data << std::endl;
+    if(m_left != nullptr)
+        m_left->preorderDump();
 
+    if(m_right != nullptr)
+        m_right->preorderDump();
 }
 
 class BinaryTree {
@@ -82,7 +87,7 @@ BinaryTree::Iterator BinaryTree::root() {
 }
 
 void BinaryTree::preorderDump() {
-
+    m_root->preorderDump();
 }
 
 #endif //TREE_BINARYTREE_H
