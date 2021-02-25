@@ -1,6 +1,8 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/part_4.dir/main.cpp.o"
-  "part_4"
+  "CMakeFiles/part_4.dir/main.cpp.obj"
+  "libpart_4.dll.a"
+  "part_4.exe"
+  "part_4.exe.manifest"
   "part_4.pdb"
 )
 

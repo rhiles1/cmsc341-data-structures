@@ -1,4 +1,4 @@
-ToolSet: Debian GNU/Linux 10 (buster) (local)@C:\Users\rhile\AppData\Local\Microsoft\WindowsApps\debian.exe
+ToolSet: w64 6.0 (local)@C:\Program Files\mingw-w64\x86_64-8.1.0-posix-seh-rt_v6-rev0\mingw64
 Options: 
 
 Options:
