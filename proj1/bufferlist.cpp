@@ -14,7 +14,7 @@ BufferList::BufferList(int minBufCapacity){
 }
 
 BufferList::~BufferList(){
-//    clear();
+    clear();
 }
 
 void BufferList::clear(){
@@ -73,9 +73,16 @@ int BufferList::dequeue() {
 }
 
 BufferList::BufferList(const BufferList & rhs){
-    // *******************************
-    // Implement the copy constructor
-    // *******************************
+    m_minBufCapacity = rhs.m_minBufCapacity;
+    m_listSize = rhs.m_listSize;
+    m_listSize = rhs.m_listSize;
+
+    m_cursor = new Buffer(m_minBufCapacity);
+    Buffer * currNode = m_cursor->m_next;
+    for (int i = 0; i < m_listSize; ++i) {
+        m_cursor->m_next = currNode;
+        currNode = currNode->m_next;
+    }
 }
 
 const BufferList & BufferList::operator=(const BufferList & rhs){

@@ -1,7 +1,8 @@
 #include "buffer.h"
 
 Buffer::Buffer(int capacity){
-    if (capacity < 1){
+    if (capacity < 1) {
+        // if cap < 1, don't allocate mem. & m_cap. = 0
         m_capacity = 0;
     } else {
         m_capacity = capacity;
@@ -10,20 +11,16 @@ Buffer::Buffer(int capacity){
     m_start = 0;
     m_end = 0;
     m_count = 0;
+    m_next = nullptr;
 }
 
 Buffer::~Buffer(){
-    delete [] m_buffer;
+    if (m_capacity != 0)
+        delete [] m_buffer;
     clear();
 }
 
 void Buffer::clear(){
-    // ***********************************
-    // Implement clear() function
-    // No need to set m_next to nullptr, 
-    // it will be handled by linked list,
-    // because it is used by linked list
-    // ***********************************
     m_buffer = nullptr;
     m_start = 0;
     m_end = 0;
@@ -40,19 +37,13 @@ bool Buffer::full(){
 }
 
 bool Buffer::empty(){
-    // **************************
-    // Implement empty() function
-    // **************************
     if (m_count <= 0) return true;
     else return false;
 }
 
 void Buffer::enqueue(int data){
-    if (m_end >= m_capacity - 1) {
-        throw overflow_error("Array is already full!!");
-    }
-    if (m_count != 0)
-        m_end++;
+    if (full()) throw overflow_error("Array is already full!!");
+    if (m_count != 0) m_end++;
     m_buffer[m_end] = data;
     m_count++;
 }
@@ -74,12 +65,34 @@ Buffer::Buffer(const Buffer & rhs){
     // *******************************
     // Implement the copy constructor
     // *******************************
+    m_capacity = rhs.m_capacity;
+    m_start = rhs.m_start;
+    m_end = rhs.m_end;
+    m_count = rhs.m_count;
+    if (rhs.m_capacity >= 1){
+        m_buffer = new int[m_capacity];
+        for (int i = m_start; i < m_end; ++i) {
+            m_buffer[i] = rhs.m_buffer[i];
+        }
+    }
 }
 
 const Buffer & Buffer::operator=(const Buffer & rhs){
     // ******************************
     // Implement assignment operator
     // ******************************
+    if (this != &rhs){
+        m_capacity = rhs.m_capacity;
+        m_start = rhs.m_start;
+        m_end = rhs.m_end;
+        m_count = rhs.m_count;
+        if (m_capacity >= 1){
+            m_buffer = new int[m_capacity];
+            for (int i = m_start; i < m_end; ++i) {
+                m_buffer[i] = rhs.m_buffer[i];
+            }
+        }
+    }
     return *this;
 }
 

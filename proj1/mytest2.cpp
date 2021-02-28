@@ -1,21 +1,25 @@
 #include "bufferlist.h"
 #include <assert.h>
 
-class Tester{
-    public:
+class Tester {
+public:
     bool BufferEnqueueDequeue(Buffer &buffer, int dataCount);
+
     bool BufferEnqueueFull(int size);
+
     bool BufferCopyConstructor(const Buffer &buffer);
+
     void BufListEnqueuePerformance(int numTrials, int N);
 };
-int main(){
+
+int main() {
     {
         try {
             Tester tester;
             int bufferSize = 10;
             Buffer buffer(bufferSize);
             for (int i = 0; i < 11; ++i) {
-                buffer.enqueue(rand()%100);
+                buffer.enqueue(rand() % 100);
             }
             for (int i = 0; i < 10; ++i) {
                 buffer.dump();
@@ -41,7 +45,7 @@ int main(){
             for (int i = 0; i < 23; ++i) {
                 cout << test1.dequeue() << endl;
             }
-        }catch (exception e){
+        } catch (exception e) {
             cout << e.what() << endl;
         }
     }
@@ -77,7 +81,7 @@ int main(){
         Buffer buffer(bufferSize);
         //testing insertion/removal for half data size
         cout << "\nTest case: Buffer class: Inserting/removing half data size:\n";
-        if (tester.BufferEnqueueDequeue(buffer, bufferSize/2))
+        if (tester.BufferEnqueueDequeue(buffer, bufferSize / 2))
             cout << "\tTest passed!\n";
         else
             cout << "\tTest failed!\n";
@@ -111,7 +115,7 @@ int main(){
     }
     try {
         Tester tester;
-       // testing Buffer class copy constructor with buffer size less than zero
+        // testing Buffer class copy constructor with buffer size less than zero
         cout << "\nTest case: Buffer class: Copy constructor, negative buffer size:\n";
         Buffer buffer(-10);
         if (tester.BufferCopyConstructor(buffer))
@@ -145,19 +149,19 @@ int main(){
     return 0;
 }
 
-bool Tester::BufferEnqueueFull(int size){
+bool Tester::BufferEnqueueFull(int size) {
     Buffer aBuffer(size);
-    for (int i=0;i<size;i++)
+    for (int i = 0; i < size; i++)
         aBuffer.enqueue(i);
-    try{
+    try {
         //trying to insert in a full buffer
-        aBuffer.enqueue(size+1);
+        aBuffer.enqueue(size + 1);
     }
-    catch(overflow_error &e){
+    catch (overflow_error &e) {
         //the exception that we expect
         return true;
     }
-    catch(...){
+    catch (...) {
         //any other exception, this case is not acceptable
         return false;
     }
