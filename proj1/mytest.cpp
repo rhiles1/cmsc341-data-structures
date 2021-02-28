@@ -60,6 +60,15 @@ int main(){
     }
     {
         Buffer buffer(bufferSize);
+        //testing Buffer class copy constructor with buffer size greater than one
+        cout << "\nTest case: Buffer class: Copy constructor, valid buffer size:\n";
+        if (tester.BufferCopyConstructor(buffer))
+            cout << "\tTest passed!\n";
+        else
+            cout << "\tTest failed!\n";
+    }
+    {
+        Buffer buffer(bufferSize);
         // testing buffer class for enqueue exception
         cout << "\nTest case: Buffer class: Enqueue, attempting to enqueue too many items:\n";
         if (tester.BufferEnqueueException(buffer, bufferSize))
@@ -128,9 +137,23 @@ bool Tester::BufferEnqueueDequeue(Buffer &buffer, int dataCount) {
     return true;
 }
 
-bool Tester::BufferCopyConstructor(const Buffer &buffer) {
-    Buffer newBuffer(buffer);
-    return true;
+bool Tester::BufferCopyConstructor(const Buffer &oldBuffer) {
+    Buffer newBuffer(oldBuffer);
+    // case that both are empty
+    if (oldBuffer.m_capacity == 0 && newBuffer.m_capacity == 0) return true;
+    // the case that sizes are the same and the table pointers are not the same
+    else if (oldBuffer.m_count == newBuffer.m_count && oldBuffer.m_buffer != newBuffer.m_buffer){
+        for (int i = 0; i < oldBuffer.m_count; i++){
+            for (int j = 0; j < oldBuffer.m_count; j++)
+            {
+                if ((oldBuffer.m_buffer[i] != newBuffer.m_buffer[i])){
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+    else return false; // everything else
 }
 
 void Tester::BufListEnqueuePerformance(int numTrials, int N) {
