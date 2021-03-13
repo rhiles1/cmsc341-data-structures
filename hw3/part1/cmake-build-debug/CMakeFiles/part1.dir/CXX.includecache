@@ -1,0 +1,20 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/mnt/c/Users/rhile/Desktop/341spring21/hw3/part1/bst.h
+exception
+-
+
+/mnt/c/Users/rhile/Desktop/341spring21/hw3/part1/main.cpp
+iostream
+-
+cassert
+-
+bst.h
+/mnt/c/Users/rhile/Desktop/341spring21/hw3/part1/bst.h
+

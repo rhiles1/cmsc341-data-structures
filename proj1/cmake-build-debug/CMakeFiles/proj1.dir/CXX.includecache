@@ -6,11 +6,19 @@
 
 #IncludeRegexTransform: 
 
+/mnt/c/Users/rhile/Desktop/341spring21/proj1/buffer.cpp
+buffer.h
+/mnt/c/Users/rhile/Desktop/341spring21/proj1/buffer.h
+
 /mnt/c/Users/rhile/Desktop/341spring21/proj1/buffer.h
 stdexcept
 -
 iostream
 -
+
+/mnt/c/Users/rhile/Desktop/341spring21/proj1/bufferlist.cpp
+bufferlist.h
+/mnt/c/Users/rhile/Desktop/341spring21/proj1/bufferlist.h
 
 /mnt/c/Users/rhile/Desktop/341spring21/proj1/bufferlist.h
 buffer.h

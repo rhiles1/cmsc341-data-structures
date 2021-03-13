@@ -1,0 +1,1 @@
+/usr/bin/c++  -g   CMakeFiles/proj2.dir/driver.cpp.o CMakeFiles/proj2.dir/utree.cpp.o CMakeFiles/proj2.dir/dtree.cpp.o  -o proj2 
