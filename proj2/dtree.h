@@ -114,6 +114,7 @@ private:
 
     /* IMPLEMENT (optional): any other helper functions */
     void DNodeInsert(Account);
+    bool safeBalanceChecker();
 };
 
 class DTree {
@@ -147,11 +148,15 @@ public:
     //----------------
     void rebalance(DNode*& node);
     // -- OR --
-    DNode* rebalance(DNode* node);
+    // DNode* rebalance(DNode* node);
     //----------------
 
-private:
+//private:
     DNode* _root;
 
     /* IMPLEMENT (optional): any additional helper functions here */
+    DNode* retrieveHelper(int disc, DNode* currNode);
+    int getNumUsersHelper(DNode * currNode, int currCount);
+    void popNode(DNode * currNode, DNode **& tempArray);
+    // inserter fnc ... 5,2,0,1,3,4
 };

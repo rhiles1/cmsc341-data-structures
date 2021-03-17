@@ -35,6 +35,16 @@ bool DTree::insert(Account newAcct) {
         _root = new DNode(newAcct);
     else
         _root->DNodeInsert(newAcct);
+
+    // update size
+    updateSize(_root);
+    // update number of vacant nodes
+    // check for imbalance (checkImbalance)
+    if(!checkImbalance(_root)){
+        // find imbalance subtree
+        rebalance(_root);
+    }
+
     return true;
 }
 
@@ -66,9 +76,15 @@ void DNode::DNodeInsert(Account newAccount) {
  * @return true if an account was removed, false otherwise
  */
 bool DTree::remove(int disc, DNode*& removed) {
-
-
-
+    if (disc == removed->_account._disc) {
+        removed->_vacant = true;
+        removed->_numVacant++;
+        return true;
+    } else if(disc > removed->_account._disc) { // right case
+        return remove(disc, removed->_right);
+    } else {
+        return remove(disc, removed->_left);
+    }
 }
 
 /**
@@ -77,7 +93,20 @@ bool DTree::remove(int disc, DNode*& removed) {
  * @return DNode with a matching discriminator, nullptr otherwise
  */
 DNode* DTree::retrieve(int disc) {
+    if (_root != nullptr) {
+        return retrieveHelper(disc, _root);
+    }
+    return nullptr;
+}
 
+DNode *DTree::retrieveHelper(int disc, DNode *currNode) {
+    if (currNode->_account._disc == disc) {
+        return currNode;
+    } else if (disc > currNode->_account._disc) { // right case
+        return retrieveHelper(disc, currNode->_right);
+    } else {
+        return retrieveHelper(disc, currNode->_left);
+    }
 }
 
 /**
@@ -111,7 +140,11 @@ void DTree::dump(DNode* node) const {
  * @return number of non-vacant nodes
  */
 int DTree::getNumUsers() const {
-    
+
+}
+
+int DTree::getNumUsersHelper(DNode *currNode, int currCount) {
+    return 0;
 }
 
 /**
@@ -119,7 +152,23 @@ int DTree::getNumUsers() const {
  * @param node DNode object in which the size will be updated
  */
 void DTree::updateSize(DNode* node) {
+    if (node == nullptr) {
+        return;
+    }
 
+    updateSize(node->_left);
+    updateSize(node->_right);
+
+    int nodeLeftSize = 0;
+    int nodeRightSize = 0;
+
+    if (node->_left != nullptr)
+        nodeLeftSize = node->_left->_size;
+
+    if (node->_right != nullptr)
+        nodeRightSize = node->_right->_size;
+
+    node->_size = nodeLeftSize + nodeRightSize + 1;
 }
 
 
@@ -134,10 +183,20 @@ void DTree::updateNumVacant(DNode* node) {
 /**
  * Checks for an imbalance, defined by 'Discord' rules, at the specified node.
  * @param checkImbalance DNode object to inspect for an imbalance
- * @return (can change) returns true if an imbalance occured, false otherwise
+ * @return (can change) returns true if an imbalance occurred, false otherwise
  */
 bool DTree::checkImbalance(DNode* node) {
+    if (node == nullptr)
+        return true;
 
+    checkImbalance(node->_left);
+
+    if (node->safeBalanceChecker()) {
+        cout << "imbalance!!!!" << endl;
+        return false;
+    }
+
+    checkImbalance(node->_right);
 }
 
 //----------------
@@ -146,7 +205,43 @@ bool DTree::checkImbalance(DNode* node) {
  * @param node DNode root of the subtree to balance
  */
 void DTree::rebalance(DNode*& node) {
+    if (node == nullptr)
+        return;
 
+    rebalance(node->_left);
+
+    if (node->safeBalanceChecker()) {
+        // this is the issue node
+        DNode ** tempArray = new DNode*[node->_size];
+        popNode(node, tempArray);
+        cout << "Middle: " << tempArray[node->_size/2]->_account._disc << endl;
+        // keep track of before currNode => if currNode == root, then beforeCurrNode
+        // == _root
+        if (node == _root){
+            _root = tempArray[node->_size/2];
+            _root->_left = nullptr;
+            _root->_right = nullptr;
+            // make recursive index function that calls new insert function
+        }
+    }
+
+    rebalance(node->_right);
+}
+
+void DTree::popNode(DNode * currNode, DNode **& tempArray) {
+    if (currNode == nullptr)
+        return;
+
+    popNode(currNode->_left, tempArray);
+
+    int tryNum = 0;
+    while (tempArray[tryNum] != nullptr){
+        tryNum++;
+    }
+    tempArray[tryNum] = currNode;
+
+
+    popNode(currNode->_right, tempArray);
 }
 
 // -- OR --
@@ -174,4 +269,22 @@ ostream& operator<<(ostream& sout, const Account& acct) {
             "\n\tBadge: " << acct.getBadge() << 
             "\n\tStatus: " << acct.getStatus();
     return sout;
+}
+
+bool DNode::safeBalanceChecker() {
+    int nodeLeftSize = 0;
+    int nodeRightSize = 0;
+
+    if (_left != nullptr)
+        nodeLeftSize = _left->_size;
+
+    if (_right != nullptr)
+        nodeRightSize = _right->_size;
+
+    if ((nodeRightSize >= nodeLeftSize*1.5 || nodeLeftSize >= nodeRightSize*1.5)
+    && (nodeRightSize > 4 || nodeLeftSize > 4)) {
+        return true;
+    } else {
+        return false;
+    }
 }
