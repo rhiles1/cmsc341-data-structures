@@ -113,8 +113,8 @@ private:
     DNode* _right;
 
     /* IMPLEMENT (optional): any other helper functions */
-    void DNodeInsert(Account);
     bool safeBalanceChecker();
+    void DNodeInsertExistingNode(DNode*);
 };
 
 class DTree {
@@ -133,7 +133,7 @@ public:
     bool insert(Account newAcct);
     bool remove(int disc, DNode*& removed);
     DNode* retrieve(int disc);
-    void clear();
+    void clear(DNode * root);
     void printAccounts() const;
     void dump() const {dump(_root);}
     void dump(DNode* node) const;
@@ -147,16 +147,17 @@ public:
     bool checkImbalance(DNode* node);
     //----------------
     void rebalance(DNode*& node);
-    // -- OR --
-    // DNode* rebalance(DNode* node);
-    //----------------
+
 
 //private:
     DNode* _root;
 
     /* IMPLEMENT (optional): any additional helper functions here */
+    bool insertHelper(DNode * currNode, Account);
     DNode* retrieveHelper(int disc, DNode* currNode);
     int getNumUsersHelper(DNode * currNode, int currCount);
-    void popNode(DNode * currNode, DNode **& tempArray);
-    // inserter fnc ... 5,2,0,1,3,4
+    int popNode(DNode * currNode, DNode **& tempArray, int currIndex);
+    void rebalanceReInsert(int index, int size, DNode ** array, int arraySize);
+    void rebalanceHelper(DNode*& node);
+    void vacantHelper(DNode* node);
 };

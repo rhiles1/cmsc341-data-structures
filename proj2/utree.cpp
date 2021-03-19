@@ -65,7 +65,7 @@ void UTree::loadData(string infile, bool append) {
  * @return true if the account was inserted, false otherwise
  */
 bool UTree::insert(Account newAcct) {
-
+    cout << newAcct.getUsername() << endl;
 }
 
 /**
