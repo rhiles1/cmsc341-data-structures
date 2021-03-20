@@ -31,18 +31,16 @@ DTree& DTree::operator=(const DTree& rhs) {
  * @return true if the account was inserted, false otherwise
  */
 bool DTree::insert(Account newAcct) {
-    if (_root == nullptr) { // root case
-        _root = new DNode(newAcct);
-    }
-    else {
-        try {
-            if (!insertHelper(_root, newAcct)) // non-root case
-                return false;
-        } catch (std::runtime_error e) { // disc. already exists
-            cout << e.what() << endl;
+
+
+    try {
+        if (!insertHelper(_root, newAcct)) // non-root case
             return false;
-        }
+    } catch (std::runtime_error e) { // disc. already exists
+        cout << e.what() << endl;
+        return false;
     }
+
 
     updateSize(_root); // update size
     updateNumVacant(_root); // update number of vacant nodes
@@ -51,7 +49,9 @@ bool DTree::insert(Account newAcct) {
 }
 
 bool DTree::insertHelper(DNode * currNode, Account newAccount) { // my helper fnc.
-    if (newAccount._disc == currNode->_account._disc && !currNode->_vacant && &newAccount != &currNode->_account){ // disc. already exists
+    if (_root == nullptr) {
+        _root = new DNode(newAccount);
+    } else if (newAccount._disc == currNode->_account._disc && !currNode->_vacant) { // disc. already exists
         int j = 0;
         // throw std::runtime_error("Discriminator already exists! ");
     } else if (currNode->_vacant) { // account can be placed in vacant node under 2 cond.
@@ -247,8 +247,9 @@ DNode* DTree::rebalance(DNode*& currNode) {
     DNode ** tempArray = new DNode*[currNode->_size+1];
     popNode(currNode, tempArray, 0);
 
-    rebalanceReInsert(0, arraySize, tempArray, arraySize);
     DNode * returnNode = tempArray[currNode->_size / 2];
+
+    rebalanceReInsert(0, arraySize, tempArray, arraySize);
     delete [] tempArray;
     return returnNode;
 }
@@ -258,6 +259,8 @@ int DTree::popNode(DNode *currNode, DNode **&tempArray, int currIndex) {
         currIndex = popNode(currNode->_left, tempArray, currIndex);
     }
     if (!currNode->_vacant)
+//        currNode->_left = nullptr;
+//        currNode->_right = nullptr; // sure???
         tempArray[currIndex++] = currNode;
     if (currNode->_right != nullptr){
         currIndex = popNode(currNode->_right, tempArray, currIndex);
