@@ -1,0 +1,20 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_retake/dtree.cpp
+dtree.h
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_retake/dtree.h
+
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_retake/dtree.h
+iostream
+-
+string
+-
+exception
+-
+
