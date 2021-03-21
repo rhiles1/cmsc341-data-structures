@@ -6,11 +6,9 @@
 
 #IncludeRegexTransform: 
 
-/mnt/c/Users/rhile/Desktop/341spring21/proj2_retake/driver.cpp
-utree.h
-/mnt/c/Users/rhile/Desktop/341spring21/proj2_retake/utree.h
-random
--
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_retake/dtree.cpp
+dtree.h
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_retake/dtree.h
 
 /mnt/c/Users/rhile/Desktop/341spring21/proj2_retake/dtree.h
 iostream
@@ -18,13 +16,5 @@ iostream
 string
 -
 exception
--
-
-/mnt/c/Users/rhile/Desktop/341spring21/proj2_retake/utree.h
-dtree.h
-/mnt/c/Users/rhile/Desktop/341spring21/proj2_retake/dtree.h
-fstream
--
-sstream
 -
 

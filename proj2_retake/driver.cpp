@@ -84,19 +84,19 @@ int main() {
         dtree.dump();
         cout << endl;
 
-        /* Basic UTree tests */
-        UTree utree;
-
-        cout << "\n\nTesting UTree insertion...";
-        if(tester.testBasicUTreeInsert(utree)) {
-            cout << "test passed" << endl;
-        } else {
-            cout << "test failed" << endl;
-        }
-
-        cout << "Resulting UTree:" << endl;
-        utree.dump();
-        cout << endl;
+//        /* Basic UTree tests */
+//        UTree utree;
+//
+//        cout << "\n\nTesting UTree insertion...";
+//        if(tester.testBasicUTreeInsert(utree)) {
+//            cout << "test passed" << endl;
+//        } else {
+//            cout << "test failed" << endl;
+//        }
+//
+//        cout << "Resulting UTree:" << endl;
+//        utree.dump();
+//        cout << endl;
     }
     return 0;
 }

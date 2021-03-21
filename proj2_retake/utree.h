@@ -77,7 +77,7 @@ public:
     void updateHeight(UNode* node);
     int checkImbalance(UNode* node);
     //----------------
-    void rebalance(UNode*& node);
+//    void rebalance(UNode*& node);
     // -- OR --
     UNode* rebalance(UNode* node);
     //----------------
@@ -86,4 +86,8 @@ private:
     UNode* _root;
 
     /* IMPLEMENT (optional): any additional helper functions here! */
+    bool insertHelper(UNode * currNode, Account newAcct);
+    void checkAndRebalance(UNode * currNode);
+    UNode * leftRotation(UNode * currNode);
+    UNode * rightRotation(UNode * currNode);
 };

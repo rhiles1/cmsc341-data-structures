@@ -147,7 +147,7 @@ public:
 //    void rebalance(DNode*& node);
     // -- OR --
 
-    DNode* rebalance(DNode*& node);
+    DNode* rebalance(DNode*& node, DNode*& nodeParent);
 
     //----------------
 
@@ -156,8 +156,9 @@ private:
 
     /* IMPLEMENT (optional): any additional helper functions here */
     bool insertHelper(DNode * currNode, Account);
+    bool insertHelper(DNode * currNode, DNode * nodeToInsert);
     void checkAndReBalance(DNode * currNode);
     int popNode(DNode * currNode, DNode **& tempArray, int currIndex);
-    void rebalanceReInsert(int lower, int upper, DNode ** array, int arraySize);
+    void rebalanceReInsert(int lower, int upper, DNode ** array, int arraySize, DNode*& nodeParent);
 
 };

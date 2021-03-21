@@ -12,6 +12,7 @@
  */
 DTree::~DTree() {
     clear(_root);
+    _root = nullptr;
 }
 
 /**
@@ -31,8 +32,6 @@ DTree& DTree::operator=(const DTree& rhs) {
  * @return true if the account was inserted, false otherwise
  */
 bool DTree::insert(Account newAcct) {
-
-
     try {
         if (!insertHelper(_root, newAcct)) // non-root case
             return false;
@@ -92,15 +91,16 @@ void DTree::checkAndReBalance(DNode * currNode) {
     checkAndReBalance(currNode->_left);
 
     if (checkImbalance(currNode) && currNode == _root) { // root case
-        _root = rebalance(currNode);
+        _root = rebalance(currNode, _root);
+        int i = 0;
     }
     else if (currNode->_left != nullptr) {
         if (checkImbalance(currNode->_left)){
-            currNode->_left = rebalance(currNode->_left);
+            currNode->_left = rebalance(currNode->_left, currNode);
         }
     } else if (currNode->_right != nullptr) {
         if (checkImbalance(currNode->_right)){
-            currNode->_right = rebalance(currNode->_right);
+            currNode->_right = rebalance(currNode->_right, currNode);
         }
     }
 
@@ -242,33 +242,59 @@ bool DTree::checkImbalance(DNode* node) {
  * @param node DNode root of the subtree to balance
  * @return DNode root of the balanced subtree
  */
-DNode* DTree::rebalance(DNode*& currNode) {
+DNode* DTree::rebalance(DNode*& currNode, DNode*& nodeParent) {
     int arraySize = currNode->_size;
     DNode ** tempArray = new DNode*[currNode->_size+1];
     popNode(currNode, tempArray, 0);
+    for (int i = 0; i < arraySize; ++i) {
+        tempArray[i]->_left = nullptr;
+        tempArray[i]->_right = nullptr;
+    }
 
     DNode * returnNode = tempArray[currNode->_size / 2];
 
-    rebalanceReInsert(0, arraySize, tempArray, arraySize);
+    if (currNode == _root){
+        _root = nullptr;
+    }
+    else{
+        // parent->left or parent->right == nullptr
+        if (nodeParent->_left == currNode){
+            nodeParent->_left = nullptr;
+        } else {
+            nodeParent->_right = nullptr;
+        }
+    }
+
+    rebalanceReInsert(0, arraySize, tempArray, arraySize, nodeParent);
+
+    //clear(currNode);
     delete [] tempArray;
     return returnNode;
 }
 
 int DTree::popNode(DNode *currNode, DNode **&tempArray, int currIndex) {
+//    if (currNode == nullptr)
+//        return 0;
+
     if (currNode->_left != nullptr){
         currIndex = popNode(currNode->_left, tempArray, currIndex);
     }
-    if (!currNode->_vacant)
-//        currNode->_left = nullptr;
-//        currNode->_right = nullptr; // sure???
+
+    if (!currNode->_vacant){
+        //currNode->_left = nullptr;
+        //currNode->_right = nullptr; // sure???
         tempArray[currIndex++] = currNode;
+        int i = 0;
+    }
+
     if (currNode->_right != nullptr){
         currIndex = popNode(currNode->_right, tempArray, currIndex);
     }
+
     return currIndex;
 }
 
-void DTree::rebalanceReInsert(int lower, int upper, DNode **array, int arraySize) {
+void DTree::rebalanceReInsert(int lower, int upper, DNode **array, int arraySize, DNode*& nodeParent) {
     int middle = (lower + upper)/2;
 
     // base case
@@ -276,10 +302,30 @@ void DTree::rebalanceReInsert(int lower, int upper, DNode **array, int arraySize
         return;
     }
 
-     insertHelper(array[arraySize/2], array[middle]->_account);
+    insertHelper(nodeParent, array[middle]); // TODO: arraySize is causing issue... look into my sorting situation
 
-    rebalanceReInsert(lower, middle-1, array, arraySize);
-    rebalanceReInsert(middle+1, upper, array, arraySize);
+    rebalanceReInsert(lower, middle-1, array, arraySize, nodeParent);
+    rebalanceReInsert(middle+1, upper, array, arraySize, nodeParent);
+}
+
+bool DTree::insertHelper(DNode *currNode, DNode * nodeToInsert) {
+
+    if (_root == nullptr) {
+        _root = nodeToInsert;
+    } else if (nodeToInsert->_account._disc > currNode->_account._disc){ // right case
+        if (currNode->_right == nullptr){
+            currNode->_right = nodeToInsert;
+        } else {
+            insertHelper(currNode->_right, nodeToInsert);
+        }
+    } else { // left case
+        if (currNode->_left == nullptr){
+            currNode->_left = nodeToInsert;
+        } else {
+            insertHelper(currNode->_left, nodeToInsert);
+        }
+    }
+    return true;
 }
 
 //----------------
