@@ -1,0 +1,40 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/driver.cpp
+utree.h
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/utree.h
+dtree.h
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/dtree.h
+random
+-
+
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/dtree.cpp
+dtree.h
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/dtree.h
+
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/dtree.h
+iostream
+-
+string
+-
+exception
+-
+
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/utree.cpp
+utree.h
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/utree.h
+
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/utree.h
+dtree.h
+/mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/dtree.h
+fstream
+-
+sstream
+-
+
