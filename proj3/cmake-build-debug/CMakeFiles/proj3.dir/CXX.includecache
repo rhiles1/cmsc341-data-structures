@@ -1,0 +1,24 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/mnt/c/Users/rhile/Desktop/341spring21/proj3/driver.cpp
+rqueue.h
+/mnt/c/Users/rhile/Desktop/341spring21/proj3/rqueue.h
+
+/mnt/c/Users/rhile/Desktop/341spring21/proj3/rqueue.cpp
+rqueue.h
+/mnt/c/Users/rhile/Desktop/341spring21/proj3/rqueue.h
+
+/mnt/c/Users/rhile/Desktop/341spring21/proj3/rqueue.h
+stdexcept
+-
+iostream
+-
+string
+-
+

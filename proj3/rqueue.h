@@ -158,6 +158,10 @@ private:
   /******************************************
    * Private function declarations go here! *
    ******************************************/
-
+    void clearHelper(Node * currNode);
+    Node * insertHelper(Node * leftHeap, Node * rightHeap);
+    void bumpRoot();
+    void postOrderCopy(Node * currNode);
+    void printPreorder(Node * currNode) const;
 };
 #endif
