@@ -45,7 +45,7 @@ public:
 
     Account(string username, int disc, bool nitro, string badge, string status) {
         if(disc < MIN_DISC || disc > MAX_DISC) {
-            throw std::out_of_range("Discriminator out of valid range (" + std::to_string(MIN_DISC) 
+            throw std::out_of_range("Discriminator out of valid range (" + std::to_string(MIN_DISC)
                                     + "-" + std::to_string(MAX_DISC) + ")");
         }
         _username = username;
@@ -131,34 +131,28 @@ public:
     bool insert(Account newAcct);
     bool remove(int disc, DNode*& removed);
     DNode* retrieve(int disc);
-    void clear(DNode * root);
+    void clear(DNode * currNode);
     void printAccounts() const;
     void dump() const {dump(_root);}
     void dump(DNode* node) const;
 
     /* IMPLEMENT: "Helper" functions */
-    
+
     int getNumUsers() const;
     string getUsername() const {return _root->getUsername();}
     void updateSize(DNode* node);
     void updateNumVacant(DNode* node);
     bool checkImbalance(DNode* node);
-    //----------------
-//    void rebalance(DNode*& node);
-    // -- OR --
+    DNode* rebalance(DNode* node);
 
-    DNode* rebalance(DNode*& node, DNode*& nodeParent);
-
-    //----------------
-
-// private:
+private:
     DNode* _root;
 
     /* IMPLEMENT (optional): any additional helper functions here */
-    DNode * insertHelper(DNode * currNode, Account);
-    void checkAndReBalance(DNode * currNode);
-    int popNode(DNode * currNode, DNode **& tempArray, int currIndex);
-    void rebalanceReInsert(int lower, int upper, DNode ** array, int arraySize, DNode*& nodeParent);
-    DNode* retrieveHelper(int disc, DNode* currNode);
-    DNode * inOrderReturn(DNode * currNode);
+    DNode * insertHelper(DNode * currNode, Account newAccount);
+    int populateArray(DNode * currNode, DNode ** nodeArray, int currIndex);
+    DNode * rebalanceReInsert(int lower, int upper, DNode **array);
+    DNode * retrieveHelper(int disc, DNode *currNode);
+    void assignmentOperatorHelper(DNode *& currNodeLHS, DNode * currNodeRHS);
+    void printAccountsHelper(DNode * currNode) const;
 };

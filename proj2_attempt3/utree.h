@@ -67,13 +67,14 @@ public:
     DNode* retrieveUser(string username, int disc);
     int numUsers(string username);
     void clear();
+    void clearHelper(UNode * currNode);
     void printUsers() const;
     void dump() const {dump(_root);}
     void dump(UNode* node) const;
 
 
     /* IMPLEMENT: "Helper" functions */
-    
+
     void updateHeight(UNode* node);
     int checkImbalance(UNode* node);
     //----------------
@@ -86,8 +87,11 @@ private:
     UNode* _root;
 
     /* IMPLEMENT (optional): any additional helper functions here! */
-    bool insertHelper(UNode * currNode, Account newAcct);
+    UNode * insertHelper(UNode * currNode, Account newAccount);
     void checkAndRebalance(UNode * currNode);
     UNode * leftRotation(UNode * currNode);
     UNode * rightRotation(UNode * currNode);
+    UNode * retrieveHelper(UNode * currNode, string username);
+    void printAccountsHelper(UNode * currNode) const;
+
 };
