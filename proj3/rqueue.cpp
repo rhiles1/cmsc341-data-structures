@@ -22,10 +22,10 @@ RQueue::~RQueue() {
 
 RQueue::RQueue(const RQueue &rhs) { // test this
     _heap = nullptr;
+    _size = 0;
     priority = rhs.priority;
-    postOrderCopy(rhs._heap); // TODO: figure out insertion order
+    postOrderCopy(rhs._heap);
 }
-
 
 RQueue &RQueue::operator=(const RQueue &rhs) {
     // first, free the host
@@ -34,7 +34,7 @@ RQueue &RQueue::operator=(const RQueue &rhs) {
         _heap = nullptr;
         _size = 0;
         priority = rhs.priority;
-        postOrderCopy(rhs._heap); // TODO: figure out insertion order
+        postOrderCopy(rhs._heap);
     }
     return *this;
 }
@@ -64,6 +64,9 @@ Node *RQueue::insertHelper(Node *leftHeap, Node *rightHeap) {
 }
 
 Student RQueue::getNextStudent() {
+    if (_heap == nullptr)
+        throw domain_error("Queue is empty!");
+
     Node * oldRoot = _heap;
     Student tempStudent = _heap->_student;
     bumpRoot();
@@ -75,6 +78,9 @@ Student RQueue::getNextStudent() {
 
 
 void RQueue::mergeWithQueue(RQueue &rhs) {
+    if (priority != rhs.priority)
+        throw domain_error("Priority functions don't match");
+
     _heap = insertHelper(_heap, rhs._heap);
     _size += rhs._size;
     rhs._heap = nullptr;
