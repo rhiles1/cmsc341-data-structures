@@ -143,32 +143,32 @@ proj3/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/proj3.dir/build.make CMakeFiles/proj3.dir/build
 .PHONY : proj3/fast
 
-driver.o: driver.cpp.o
+mytest.o: mytest.cpp.o
 
-.PHONY : driver.o
+.PHONY : mytest.o
 
 # target to build an object file
-driver.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/proj3.dir/build.make CMakeFiles/proj3.dir/driver.cpp.o
-.PHONY : driver.cpp.o
+mytest.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/proj3.dir/build.make CMakeFiles/proj3.dir/mytest.cpp.o
+.PHONY : mytest.cpp.o
 
-driver.i: driver.cpp.i
+mytest.i: mytest.cpp.i
 
-.PHONY : driver.i
+.PHONY : mytest.i
 
 # target to preprocess a source file
-driver.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/proj3.dir/build.make CMakeFiles/proj3.dir/driver.cpp.i
-.PHONY : driver.cpp.i
+mytest.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/proj3.dir/build.make CMakeFiles/proj3.dir/mytest.cpp.i
+.PHONY : mytest.cpp.i
 
-driver.s: driver.cpp.s
+mytest.s: mytest.cpp.s
 
-.PHONY : driver.s
+.PHONY : mytest.s
 
 # target to generate assembly for a file
-driver.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/proj3.dir/build.make CMakeFiles/proj3.dir/driver.cpp.s
-.PHONY : driver.cpp.s
+mytest.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/proj3.dir/build.make CMakeFiles/proj3.dir/mytest.cpp.s
+.PHONY : mytest.cpp.s
 
 rqueue.o: rqueue.cpp.o
 
@@ -206,9 +206,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... proj3"
-	@echo "... driver.o"
-	@echo "... driver.i"
-	@echo "... driver.s"
+	@echo "... mytest.o"
+	@echo "... mytest.i"
+	@echo "... mytest.s"
 	@echo "... rqueue.o"
 	@echo "... rqueue.i"
 	@echo "... rqueue.s"

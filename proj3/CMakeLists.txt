@@ -3,4 +3,4 @@ project(proj3)
 
 set(CMAKE_CXX_STANDARD 14)
 
-add_executable(proj3 driver.cpp rqueue.cpp)
+add_executable(proj3 mytest.cpp rqueue.cpp)

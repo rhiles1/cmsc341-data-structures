@@ -11,7 +11,7 @@ int priorityFn1(const Student &student);
 
 int priorityFn2(const Student &student);
 
-class Tester {//this is your tester class, you add your test functions in this class
+class Tester { // this is your tester class, you add your test functions in this class
 public:
     bool testCopyConstructor(const RQueue &queue);
 
