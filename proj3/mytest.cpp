@@ -1,3 +1,5 @@
+// compiled on GL using: g++ -Wall -o mytest mytest.cpp rqueue.cpp
+
 // CMSC 341 - Spring 2021 - Project 3
 // driver.cpp: sample driver for the RQueue class.
 
@@ -208,7 +210,7 @@ bool Tester::testMergeDifferentQueues(RQueue &q1, RQueue &q2) {
     try {
         q1.mergeWithQueue(q2);
         return false;
-    } catch (domain_error e) {
+    } catch (const domain_error & e) {
         cout << e.what() << endl;
         return true;
     }
@@ -221,7 +223,7 @@ bool Tester::testDequeueEmptyQueue(RQueue &q1) {
             q1.getNextStudent();
         }
         return false;
-    } catch (domain_error e) {
+    } catch (const domain_error & e) {
         cout << e.what() << endl;
         return true;
     }
