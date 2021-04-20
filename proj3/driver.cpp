@@ -21,7 +21,7 @@ public:
 
     bool testDequeueEmptyQueue(RQueue &q1);
 
-    void fillWithStudents(RQueue &queue, int numStudents);
+    void fillWithStudents(RQueue &q1, int numStudents);
 
     void measureInsertionTime(int numTrials, int N);
 
@@ -116,9 +116,6 @@ int main() {
         cout << "Test case, Assignment Operator: same members, same size, different pointers (deep copy):" << endl;
         if (tester.testAssignmentOperator(q1)) cout << "Assignment Operator passed!" << endl;
         else cout << "Assignment Operator failed!" << endl;
-    }
-    { // change priority fnc
-        // already checked
     }
     { // merge queues with different priority fncs. => domain error
         cout << "Test case, Merge Different Queues" << endl;
@@ -232,9 +229,9 @@ bool Tester::testDequeueEmptyQueue(RQueue &q1) {
 
 void Tester::measureInsertionTime(int numTrials, int N) {
     int originalN = N;
-    const int a = 2;//scaling factor for input size
-    double T = 0.0;//to store running times
-    clock_t start, stop;//stores the clock ticks while running the program
+    const int a = 2; // scaling factor for input size
+    double T = 0.0; // to store running times
+    clock_t start, stop; // stores the clock ticks while running the program
 
     RQueue q1(priorityFn1); // the algorithm to be analyzed for efficiency
     for (int k=0;k<numTrials-1;k++)
@@ -243,7 +240,7 @@ void Tester::measureInsertionTime(int numTrials, int N) {
         fillWithStudents(q1, N);
 
         stop = clock();
-        T = stop - start;//number of clock ticks the algorithm took
+        T = stop - start; // number of clock ticks the algorithm took
         cout << "Inserting " << N << " members took " << T << " clock ticks ("<< T/CLOCKS_PER_SEC << " seconds)!" << endl;
         N = N * a; // increase the input size by the scaling factor
     }
@@ -256,7 +253,7 @@ void Tester::measureInsertionTime(int numTrials, int N) {
         }
 
         stop = clock();
-        T = stop - start;//number of clock ticks the algorithm took
+        T = stop - start; // number of clock ticks the algorithm took
         cout << "Removing " << originalN << " members took " << T << " clock ticks ("<< T/CLOCKS_PER_SEC << " seconds)!" << endl;
         originalN = originalN * a; // increase the input size by the scaling factor
     }

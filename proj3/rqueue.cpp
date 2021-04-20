@@ -9,18 +9,19 @@ using std::endl;
 using std::domain_error;
 
 RQueue::RQueue(prifn_t priFn) {
-    priority = priFn;
-    _size = 0;
     _heap = nullptr;
+    _size = 0;
+    priority = priFn;
 }
 
 RQueue::~RQueue() {
     clear();
     _heap = nullptr;
     _size = 0;
+    priority = nullptr;
 }
 
-RQueue::RQueue(const RQueue &rhs) { // test this
+RQueue::RQueue(const RQueue &rhs) {
     _heap = nullptr;
     _size = 0;
     priority = rhs.priority;
@@ -28,9 +29,8 @@ RQueue::RQueue(const RQueue &rhs) { // test this
 }
 
 RQueue &RQueue::operator=(const RQueue &rhs) {
-    // first, free the host
-    if(this != &rhs){
-        clearHelper(_heap);
+    if (this != &rhs) { // self-assignment check
+        clearHelper(_heap); // clears LHS
         _heap = nullptr;
         _size = 0;
         priority = rhs.priority;
@@ -52,13 +52,12 @@ Node *RQueue::insertHelper(Node *leftHeap, Node *rightHeap) {
     if (rightHeap == nullptr) // right heap empty case
         return leftHeap;
 
-    if (priority(leftHeap->_student) >= priority(rightHeap->_student)) // left bigger case
+    if (priority(leftHeap->_student) > priority(rightHeap->_student)) // left heap bigger case
         swap(leftHeap, rightHeap);
 
-    swap(leftHeap->_left, leftHeap->_right); // switch left->leftHeap and right->rightHeap
+    swap(leftHeap->_left, leftHeap->_right); // switch left->left and right->right
 
-    leftHeap->_left = insertHelper(rightHeap,
-                                   leftHeap->_left); // merge right adn left->leftHeap and make result left->leftHeap
+    leftHeap->_left = insertHelper(rightHeap, leftHeap->_left); // merge right and left->left and make result left->left
 
     return leftHeap;
 }
@@ -67,7 +66,7 @@ Student RQueue::getNextStudent() {
     if (_heap == nullptr)
         throw domain_error("Queue is empty!");
 
-    Node * oldRoot = _heap;
+    Node *oldRoot = _heap;
     Student tempStudent = _heap->_student;
     bumpRoot();
 
@@ -116,10 +115,10 @@ prifn_t RQueue::getPriorityFn() const {
 
 void RQueue::setPriorityFn(prifn_t priFn) {
     priority = priFn;
-    // rebuild
-    RQueue newQueue = RQueue(priFn); // memory leak
-    while(_heap != nullptr){
-        Node * tempNode = _heap;
+
+    RQueue newQueue = RQueue(priFn); // rebuild
+    while (_heap != nullptr) {
+        Node *tempNode = _heap;
         bumpRoot();
         newQueue.insertStudent(tempNode->_student);
         delete tempNode;
@@ -149,15 +148,15 @@ void RQueue::dump(Node *pos) const {
 }
 
 void RQueue::bumpRoot() {
-    Node * tempNode = _heap;
+    Node *tempNode = _heap;
 
     _heap = _heap->_left;
     _heap = insertHelper(_heap, tempNode->_right);
     _size--;
 }
 
-void RQueue::postOrderCopy(Node * currNode) {
-    if(currNode == nullptr)
+void RQueue::postOrderCopy(Node *currNode) {
+    if (currNode == nullptr)
         return;
 
     postOrderCopy(currNode->_left);
@@ -165,8 +164,8 @@ void RQueue::postOrderCopy(Node * currNode) {
     insertStudent(currNode->_student);
 }
 
-void RQueue::printPreorder(Node * currNode) const {
-    if(currNode == nullptr)
+void RQueue::printPreorder(Node *currNode) const {
+    if (currNode == nullptr)
         return;
 
     cout << currNode->_student << endl;
