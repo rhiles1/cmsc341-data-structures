@@ -77,18 +77,18 @@ include CMakeFiles/proj2_attempt3.dir/progress.make
 # Include the compile flags for this target's objects.
 include CMakeFiles/proj2_attempt3.dir/flags.make
 
-CMakeFiles/proj2_attempt3.dir/driver.cpp.o: CMakeFiles/proj2_attempt3.dir/flags.make
-CMakeFiles/proj2_attempt3.dir/driver.cpp.o: ../driver.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/cmake-build-debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/proj2_attempt3.dir/driver.cpp.o"
-	/usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/proj2_attempt3.dir/driver.cpp.o -c /mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/driver.cpp
+CMakeFiles/proj2_attempt3.dir/mytest.cpp.o: CMakeFiles/proj2_attempt3.dir/flags.make
+CMakeFiles/proj2_attempt3.dir/mytest.cpp.o: ../mytest.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/cmake-build-debug/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/proj2_attempt3.dir/mytest.cpp.o"
+	/usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/proj2_attempt3.dir/mytest.cpp.o -c /mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/mytest.cpp
 
-CMakeFiles/proj2_attempt3.dir/driver.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/proj2_attempt3.dir/driver.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/driver.cpp > CMakeFiles/proj2_attempt3.dir/driver.cpp.i
+CMakeFiles/proj2_attempt3.dir/mytest.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/proj2_attempt3.dir/mytest.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/mytest.cpp > CMakeFiles/proj2_attempt3.dir/mytest.cpp.i
 
-CMakeFiles/proj2_attempt3.dir/driver.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/proj2_attempt3.dir/driver.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/driver.cpp -o CMakeFiles/proj2_attempt3.dir/driver.cpp.s
+CMakeFiles/proj2_attempt3.dir/mytest.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/proj2_attempt3.dir/mytest.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/rhile/Desktop/341spring21/proj2_attempt3/mytest.cpp -o CMakeFiles/proj2_attempt3.dir/mytest.cpp.s
 
 CMakeFiles/proj2_attempt3.dir/utree.cpp.o: CMakeFiles/proj2_attempt3.dir/flags.make
 CMakeFiles/proj2_attempt3.dir/utree.cpp.o: ../utree.cpp
@@ -118,14 +118,14 @@ CMakeFiles/proj2_attempt3.dir/dtree.cpp.s: cmake_force
 
 # Object files for target proj2_attempt3
 proj2_attempt3_OBJECTS = \
-"CMakeFiles/proj2_attempt3.dir/driver.cpp.o" \
+"CMakeFiles/proj2_attempt3.dir/mytest.cpp.o" \
 "CMakeFiles/proj2_attempt3.dir/utree.cpp.o" \
 "CMakeFiles/proj2_attempt3.dir/dtree.cpp.o"
 
 # External object files for target proj2_attempt3
 proj2_attempt3_EXTERNAL_OBJECTS =
 
-proj2_attempt3: CMakeFiles/proj2_attempt3.dir/driver.cpp.o
+proj2_attempt3: CMakeFiles/proj2_attempt3.dir/mytest.cpp.o
 proj2_attempt3: CMakeFiles/proj2_attempt3.dir/utree.cpp.o
 proj2_attempt3: CMakeFiles/proj2_attempt3.dir/dtree.cpp.o
 proj2_attempt3: CMakeFiles/proj2_attempt3.dir/build.make

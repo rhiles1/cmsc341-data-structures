@@ -49,23 +49,22 @@ void Test::testIterator() {
         list.insert(randoNumero, randoNumero);
         cout << "Inserting: " << randoNumero << endl;
     }
-//    list.insert(10, 10);
-//    list.insert(0, 0);
-//    list.insert(54, 54);
-//    list.insert(29, 29);
-//    list.insert(28, 28);
-//    list.insert(63, 63);
-//    list.insert(40, 40);
-//    list.insert(32, 32);
-//    list.insert(53, 53);
-//    list.insert(46, 46);
-//    list.insert(65, 65);
-//    list.insert(62, 62);
-//    list.insert(67, 67);
-//    list.insert(66, 66);
 
-    // TODO: Why won't it output last one??
-    int counter = 0;
+    list.insert(10, 10);
+    list.insert(0, 0);
+    list.insert(54, 54);
+    list.insert(29, 29);
+    list.insert(28, 28);
+    list.insert(63, 63);
+    list.insert(40, 40);
+    list.insert(32, 32);
+    list.insert(53, 53);
+    list.insert(46, 46);
+    list.insert(65, 65);
+    list.insert(62, 62);
+    list.insert(67, 67);
+    list.insert(66, 66);
+
     for(auto itr = list.begin(); itr != list.end(); itr++){
         cout << *itr << endl;
     }

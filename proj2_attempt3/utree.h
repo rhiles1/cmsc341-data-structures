@@ -59,7 +59,6 @@ public:
     ~UTree();
 
     /* IMPLEMENT: Basic operations */
-
     void loadData(string infile, bool append = true);
     bool insert(Account newAcct);
     bool removeUser(string username, int disc, DNode*& removed);
@@ -74,24 +73,17 @@ public:
 
 
     /* IMPLEMENT: "Helper" functions */
-
     void updateHeight(UNode* node);
     int checkImbalance(UNode* node);
-    //----------------
-//    void rebalance(UNode*& node);
-    // -- OR --
     UNode* rebalance(UNode* node);
-    //----------------
 
 private:
     UNode* _root;
 
     /* IMPLEMENT (optional): any additional helper functions here! */
     UNode * insertHelper(UNode * currNode, Account newAccount);
-    void checkAndRebalance(UNode * currNode);
     UNode * leftRotation(UNode * currNode);
     UNode * rightRotation(UNode * currNode);
     UNode * retrieveHelper(UNode * currNode, string username);
-    void printAccountsHelper(UNode * currNode) const;
-
+    void printUsersHelper(UNode * currNode) const;
 };

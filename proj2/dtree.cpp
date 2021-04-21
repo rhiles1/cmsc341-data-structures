@@ -20,7 +20,7 @@ DTree::~DTree() {
  * @return Deep copy of rhs
  */
 DTree& DTree::operator=(const DTree& rhs) {
-
+    // 
 }
 
 /**
@@ -107,6 +107,7 @@ bool DTree::remove(int disc, DNode*& removed) {
         return remove(disc, removed->_left);
     }
 }
+
 
 /**
  * Retrieves the specified Account within a DNode.
@@ -260,8 +261,17 @@ void DTree::rebalance(DNode*& node) {
 
     rebalance(node->_left);
 
-    if (node->safeBalanceChecker()) {
-        rebalanceHelper(node);
+    if (node->safeBalanceChecker() && node == _root) { // root case
+        _root = rebalanceHelper(node);
+    }
+    else if (node->_left != nullptr) {
+        if (node->_left->safeBalanceChecker()){
+            node->_left = rebalanceHelper(node->_left);
+        }
+    } else if (node->_right != nullptr) {
+        if (node->_right->safeBalanceChecker()){
+            node->_right = rebalanceHelper(node->_right);
+        }
     }
 
     rebalance(node->_right);
@@ -270,15 +280,14 @@ void DTree::rebalance(DNode*& node) {
 void DTree::rebalanceReInsert(int lower, int upper, DNode ** array, int arraySize) {
     int middle = (lower + upper)/2;
 
-
     // base case
     if (lower > upper || middle >= arraySize){
         return;
     }
 
-    if (array[middle] != nullptr){
+    if (array[middle] != nullptr)
         _root->DNodeInsertExistingNode(array[middle]);
-    }
+
     rebalanceReInsert(lower, middle-1, array, arraySize);
     rebalanceReInsert(middle+1, upper, array, arraySize);
 }
@@ -288,7 +297,7 @@ void DNode::DNodeInsertExistingNode(DNode * currNode) {
     currNode->_right = nullptr;
 
     if (currNode->_account._disc == _account._disc){
-        // m_value = value; // updates
+//        _account = currNode->_account; // updates
         // or throw exception();
     } else if (currNode->_account._disc > _account._disc){
         // insert on right
@@ -319,24 +328,26 @@ int DTree::popNode(DNode * currNode, DNode **& tempArray, int currIndex) {
     return currIndex;
 }
 
-void DTree::rebalanceHelper(DNode*& node) {
+DNode * DTree::rebalanceHelper(DNode*& node) {
     // this is the issue node
     int arraySize = node->_size;
-    DNode ** tempArray = new DNode*[node->_size+1];
+    DNode ** tempArray = new DNode*[node->_size + 1];
     popNode(node, tempArray, 0);
     // vacant helper (if vacant delete, otherwise set children to nullptr)
     vacantHelper(node);
     // keep track of before currNode => if currNode == root, then beforeCurrNode
     // == _root
 
+    // make recursive index function that calls new insert function
     if (node == _root) {
         _root = tempArray[node->_size / 2];
         _root->_left = nullptr;
         _root->_right = nullptr;
     }
-    // make recursive index function that calls new insert function
     rebalanceReInsert(0, arraySize, tempArray, arraySize);
+    DNode * returnNode = tempArray[node->_size / 2];
     delete [] tempArray;
+    return returnNode;
 }
 
 void DTree::vacantHelper(DNode * currNode) {
@@ -397,5 +408,7 @@ bool DNode::safeBalanceChecker() {
     }
 }
 
-// TODO: add vacant node insertion
+// TODO: fix rebalance when subtree isn't root
 // TODO: finish helper fncs
+
+// Review each method against the project specification and add tests as each operation is implemented.

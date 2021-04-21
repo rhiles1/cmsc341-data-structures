@@ -11,7 +11,7 @@
  * Destructor, deletes all dynamic memory.
  */
 DTree::~DTree() {
-    clear(_root);
+    clear();
     _root = nullptr;
 }
 
@@ -22,7 +22,7 @@ DTree::~DTree() {
  */
 DTree &DTree::operator=(const DTree &rhs) {
     if (this != &rhs) {
-        clear(_root);
+        clear();
         assignmentOperatorHelper(_root, rhs._root);
     }
     return *this;
@@ -45,10 +45,10 @@ bool DTree::insert(Account newAcct) {
 }
 
 DNode *DTree::insertHelper(DNode *currNode, Account newAccount) {
-    if (currNode == nullptr)
+    if (currNode == nullptr) // new DNode case
         return new DNode(newAccount);
     else if (currNode->_vacant) { // vacant case
-        if (retrieve(newAccount._disc) == nullptr) {
+        if (retrieve(newAccount._disc) == nullptr) { // null checking
             if (currNode->_left != nullptr && currNode->_right != nullptr) {
                 if (newAccount._disc > currNode->_left->_account._disc &&
                     newAccount._disc < currNode->_right->_account._disc) {
@@ -79,11 +79,10 @@ DNode *DTree::insertHelper(DNode *currNode, Account newAccount) {
     else // already exists case && terminates
         throw std::overflow_error("Account already exists! ");
 
-    updateNumVacant(_root);
+    updateNumVacant(_root); // updated vacancy & size
     updateSize(_root);
 
-    // check balance
-    if (checkImbalance(currNode))
+    if (checkImbalance(currNode)) // check balance
         return rebalance(currNode);
 
     return currNode;
@@ -96,10 +95,10 @@ DNode *DTree::insertHelper(DNode *currNode, Account newAccount) {
  * @return true if an account was removed, false otherwise
  */
 bool DTree::remove(int disc, DNode *&removed) {
-    if (removed == nullptr)
+    if (removed == nullptr) // node not found case
         return false;
 
-    if (disc == removed->_account._disc) {
+    if (disc == removed->_account._disc) { // node found case
         removed->_vacant = true;
         removed->_numVacant++;
         updateNumVacant(_root);
@@ -108,7 +107,7 @@ bool DTree::remove(int disc, DNode *&removed) {
     } else if (disc > removed->_account._disc) { // right case
         return remove(disc, removed->_right);
     } else {
-        return remove(disc, removed->_left);
+        return remove(disc, removed->_left); // left case
     }
 }
 
@@ -125,28 +124,32 @@ DNode *DTree::retrieve(int disc) {
 }
 
 DNode *DTree::retrieveHelper(int disc, DNode *currNode) {
-    if (currNode == nullptr)
+    if (currNode == nullptr) // node not found case
         return nullptr;
-    if (currNode->_account._disc == disc && !currNode->_vacant) {
+    if (currNode->_account._disc == disc && !currNode->_vacant) { // node found case
         return currNode;
     } else if (disc > currNode->_account._disc) { // right case
         return retrieveHelper(disc, currNode->_right);
     } else {
-        return retrieveHelper(disc, currNode->_left);
+        return retrieveHelper(disc, currNode->_left); // left case
     }
 }
 
 /**
  * Helper for the destructor to clear dynamic memory.
  */
-void DTree::clear(DNode *currNode) {
+void DTree::clear() {
+    clearHelper(_root);
+}
+
+void DTree::clearHelper(DNode *currNode) { // recursive helper fnc. to clear
     if (currNode == nullptr) {
         return;
     }
-    clear(currNode->_left);
-    clear(currNode->_right);
+    clearHelper(currNode->_left); // left case
+    clearHelper(currNode->_right); // right case
 
-    delete currNode;
+    delete currNode; // deallocates memory
 }
 
 /**
@@ -156,7 +159,7 @@ void DTree::printAccounts() const {
     printAccountsHelper(_root);
 }
 
-void DTree::printAccountsHelper(DNode *currNode) const {
+void DTree::printAccountsHelper(DNode *currNode) const { // recursive helper function to printAccounts
     if (currNode == nullptr)
         return;
 
@@ -214,7 +217,6 @@ void DTree::updateSize(DNode *node) {
     node->_size = nodeLeftSize + nodeRightSize + nodeCurrSize;
 }
 
-
 /**
  * Updates the number of vacant nodes in a node's subtree based on the immediate children
  * @param node DNode object in which the number of vacant nodes in the subtree will be updated
@@ -265,22 +267,15 @@ bool DTree::checkImbalance(DNode *node) {
     }
 }
 
-//----------------
-/**
- * Begins and manages the rebalancing process for a 'Discrd' tree (pass by reference).
- * @param node DNode root of the subtree to balance
- */
-
 /**
  * Begins and manages the rebalancing process for a 'Discrd' tree (returns a pointer).
  * @param node DNode root of the subtree to balance
  * @return DNode root of the balanced subtree
  */
 DNode *DTree::rebalance(DNode *node) {
-    int i = 0;
     // step one: convert subtree into array
     DNode **nodeArray = new DNode *[node->_size];
-    populateArray(node, nodeArray, 0);
+    populateOrderedArray(node, nodeArray, 0);
     _root = nullptr;
 
     // step two: insert into tree & update size and vacancy
@@ -293,24 +288,25 @@ DNode *DTree::rebalance(DNode *node) {
     return returnNode;
 }
 
-int DTree::populateArray(DNode *currNode, DNode **nodeArray, int currIndex) {
-    DNode *nodeToDelete = nullptr;
+int DTree::populateOrderedArray(DNode *currNode, DNode **nodeArray, int currIndex) {
+    DNode *nodeToDelete = nullptr; // in case of vacant node => memory deallocated
 
-    if (currNode->_left != nullptr)
-        currIndex = populateArray(currNode->_left, nodeArray, currIndex);
-    if (!currNode->_vacant)
+    if (currNode->_left != nullptr) // left case
+        currIndex = populateOrderedArray(currNode->_left, nodeArray, currIndex);
+    if (!currNode->_vacant) // non-vacant case
         nodeArray[currIndex++] = currNode;
-    else
+    else // vacant case
         nodeToDelete = currNode;
-    if (currNode->_right != nullptr)
-        currIndex = populateArray(currNode->_right, nodeArray, currIndex);
-    currNode->_left = nullptr;
+    if (currNode->_right != nullptr) // right case
+        currIndex = populateOrderedArray(currNode->_right, nodeArray, currIndex);
+
+    currNode->_left = nullptr; // sets child pts. to null
     currNode->_right = nullptr;
 
-    if (nodeToDelete != nullptr)
+    if (nodeToDelete != nullptr) // deallocates memory
         delete nodeToDelete;
 
-    return currIndex;
+    return currIndex; // returns array index
 }
 
 DNode *DTree::rebalanceReInsert(int lower, int upper, DNode **array) {
@@ -318,30 +314,29 @@ DNode *DTree::rebalanceReInsert(int lower, int upper, DNode **array) {
         return nullptr;
     }
 
-    int middle = (lower + upper) / 2;
-    DNode *currNode = array[middle];
+    int middleNodeIndex = (lower + upper) / 2; // calculates middle node
+    DNode *currNode = array[middleNodeIndex];
 
-    currNode->_left = rebalanceReInsert(lower, middle - 1, array);
+    currNode->_left = rebalanceReInsert(lower, middleNodeIndex - 1, array); // left case
 
-    currNode->_right = rebalanceReInsert(middle + 1, upper, array);
+    currNode->_right = rebalanceReInsert(middleNodeIndex + 1, upper, array);
 
-    return currNode;
+    return currNode; // returns new root
 }
 
 void DTree::assignmentOperatorHelper(DNode *&currNodeLHS, DNode *currNodeRHS) {
-    if (currNodeRHS == nullptr)
+    if (currNodeRHS == nullptr) // null case
         currNodeLHS = nullptr;
     else {
-        currNodeLHS = new DNode(currNodeRHS->_account);
+        currNodeLHS = new DNode(currNodeRHS->_account); // sets node
         currNodeLHS->_numVacant = currNodeRHS->_numVacant;
         currNodeLHS->_size = currNodeRHS->_size;
         currNodeLHS->_vacant = currNodeRHS->_vacant;
 
-        assignmentOperatorHelper(currNodeLHS->_left, currNodeRHS->_left);
-        assignmentOperatorHelper(currNodeLHS->_right, currNodeRHS->_right);
+        assignmentOperatorHelper(currNodeLHS->_left, currNodeRHS->_left); // left case
+        assignmentOperatorHelper(currNodeLHS->_right, currNodeRHS->_right); // right case
     }
 }
-
 
 /**
  * Overloaded << operator for an Account to print out the account details

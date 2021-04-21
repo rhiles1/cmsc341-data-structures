@@ -71,6 +71,8 @@ bool Tester::testBasicDTreeInsertDelete(DTree &dtree) {
     dtree.insert(testAccount10);
     dtree.insert(testAccount11);
     dtree.insert(testAccount12);
+
+    return true;
 }
 
 bool Tester::testBasicDTreeInsertDeleteInsert(DTree &dtree) {
@@ -101,6 +103,8 @@ bool Tester::testBasicDTreeInsertDeleteInsert(DTree &dtree) {
     dtree.insert(testAccount10);
     dtree.insert(testAccount11);
     dtree.insert(testAccount12);
+
+    return true;
 }
 
 bool Tester::testComplexDTreeInsertDeleteInsert(DTree &dtree) {
@@ -156,6 +160,8 @@ bool Tester::testComplexDTreeInsertDeleteInsert(DTree &dtree) {
     dtree.insert(testAccount22);
     dtree.insert(testAccount23);
     dtree.remove(30, dtree._root);
+
+    return true;
 }
 
 bool Tester::testBasicUTreeInsert(UTree &utree) {
@@ -232,7 +238,7 @@ bool Tester::testComplexUTreeInsert(UTree &utree) {
 }
 
 bool Tester::testUTreeHeight(UTree &utree, UNode *currNode) {
-
+    return true;
 }
 
 int main() {

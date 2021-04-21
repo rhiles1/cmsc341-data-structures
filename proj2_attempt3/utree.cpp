@@ -76,7 +76,7 @@ bool UTree::insert(Account newAcct) {
     }
 }
 
-UNode *UTree::insertHelper(UNode *currNode, Account newAccount) {
+UNode *UTree::insertHelper(UNode *currNode, Account newAccount) { // recursive helper fnc. to insert
     if (currNode == nullptr) { // UNode DNE case
         UNode *returnNode = new UNode();
         returnNode->_dtree->insert(newAccount);
@@ -111,7 +111,9 @@ bool UTree::removeUser(string username, int disc, DNode *&removed) {
     UNode *uNodeThatHasUser = retrieve(username);
     bool removeValue = uNodeThatHasUser->_dtree->remove(disc, userToRemove);
 
-    if (uNodeThatHasUser->_dtree->getNumUsers() == 0) { // delete uNode
+    // TODO: consider implementing a recursive fnc. to do this
+    // https://www.cs.usfca.edu/~galles/visualization/AVLtree.html
+    if (uNodeThatHasUser->_dtree->getNumUsers() == 0) { // delete UNode when empty
         if (uNodeThatHasUser->_left != nullptr) {
             UNode *nodeX = uNodeThatHasUser->_left;
             UNode *nodeXBefore = uNodeThatHasUser->_left;
@@ -124,7 +126,7 @@ bool UTree::removeUser(string username, int disc, DNode *&removed) {
 
             uNodeThatHasUser->_dtree = nodeX->_dtree;
             delete nodeX;
-            // check balances up tree
+            // TODO: check balances up tree
         }
     }
     return removeValue;
@@ -139,13 +141,13 @@ UNode *UTree::retrieve(string username) {
     return retrieveHelper(_root, username);
 }
 
-UNode *UTree::retrieveHelper(UNode *currNode, string username) {
+UNode *UTree::retrieveHelper(UNode *currNode, string username) { // recursive helper fnc. to retrieve
     if (currNode == nullptr)
         return nullptr;
 
-    if (username < currNode->getUsername())
+    if (username < currNode->getUsername()) // left case
         return retrieveHelper(currNode->_left, username);
-    else if (username > currNode->getUsername())
+    else if (username > currNode->getUsername()) // right case
         return retrieveHelper(currNode->_right, username);
     else
         return currNode;
@@ -177,7 +179,7 @@ void UTree::clear() {
     clearHelper(_root);
 }
 
-void UTree::clearHelper(UNode *currNode) {
+void UTree::clearHelper(UNode *currNode) { // recursive helper fnc. to clear
     if (currNode == nullptr) {
         return;
     }
@@ -191,18 +193,18 @@ void UTree::clearHelper(UNode *currNode) {
  * Prints all accounts' details within every DTree.
  */
 void UTree::printUsers() const {
-    printAccountsHelper(_root);
+    printUsersHelper(_root);
 }
 
-void UTree::printAccountsHelper(UNode * currNode) const {
+void UTree::printUsersHelper(UNode *currNode) const { // recursive helper fnc. to printUsers
     if (currNode == nullptr)
         return;
 
-    printAccountsHelper(currNode->_left);
+    printUsersHelper(currNode->_left);
 
     currNode->_dtree->printAccounts();
 
-    printAccountsHelper(currNode->_right);
+    printUsersHelper(currNode->_right);
 }
 
 /**
@@ -221,7 +223,7 @@ void UTree::dump(UNode *node) const {
  * Updates the height of the specified node.
  * @param node UNode object in which the height will be updated
  */
-void UTree::updateHeight(UNode *node) {
+void UTree::updateHeight(UNode *node) { // updates height recursively
     if (node == nullptr) {
         return;
     }
@@ -264,18 +266,8 @@ int UTree::checkImbalance(UNode *node) {
     if (node->_right != nullptr)
         nodeRightHeight = node->_right->_height;
 
-    return nodeLeftHeight - nodeRightHeight;
+    return nodeLeftHeight - nodeRightHeight; // returns height difference of child nodes
 }
-
-//----------------
-/**
- * Begins and manages the rebalance procedure for an AVL tree (pass by reference).
- * @param node UNode object where an imbalance occurred
- */
-//void UTree::rebalance(UNode*& node) {
-//
-//// -- OR --
-//}
 
 /**
  * Begins and manages the rebalance procedure for an AVL tree (returns a pointer).
@@ -290,7 +282,7 @@ UNode *UTree::rebalance(UNode *node) {
     UNode *aNodeRLValue = nullptr;
     UNode *aNodeLRValue = nullptr;
 
-    if (node->_right != nullptr) {
+    if (node->_right != nullptr) { // calculate points in null-friendly way
         if (node->_right->_right != nullptr)
             aNodeRRValue = node->_right->_right;
     }
@@ -307,59 +299,24 @@ UNode *UTree::rebalance(UNode *node) {
             aNodeLRValue = node->_left->_right;
     }
 
-
-    // identify which rotation
-    // right right
-    if (balance < -1 && aNodeRRValue != nullptr) {
-        cout << "right right" << endl;
-        return leftRotation(node); // this is wrong, left rotation should take in the lowest problem node
+    // identify which rotation to use
+    if (balance < -1 && aNodeRRValue != nullptr) { // right right case
+        return leftRotation(node);
     }
 
-    // left left
-    if (balance > 1 && aNodeLLValue != nullptr) {
-        cout << "left left" << endl;
+    if (balance > 1 && aNodeLLValue != nullptr) { // left left case
         return rightRotation(node);
     }
 
-    // right left
-    if (balance < -1 && aNodeRLValue != nullptr) {
-        cout << "right left" << endl;
+    if (balance < -1 && aNodeRLValue != nullptr) { // right left case
         node->_right = rightRotation(node->_right);
         return leftRotation(node);
     }
 
-    //left right
-    if (balance > 1 && aNodeLRValue != nullptr) {
-        cout << "left right" << endl;
+    if (balance > 1 && aNodeLRValue != nullptr) { // left right case
         node->_left = leftRotation(node->_left);
         return rightRotation(node);
     }
-}
-
-void UTree::checkAndRebalance(UNode *currNode) {
-    if (currNode == nullptr)
-        return;
-
-    checkAndRebalance(currNode->_left);
-
-    if (abs(checkImbalance(currNode)) > 1 && currNode == _root) { // root case
-        _root = rebalance(currNode);
-    }
-    if (currNode->_left != nullptr) {
-        if (abs(checkImbalance(currNode->_left)) > 1) {
-            currNode->_left = rebalance(currNode->_left);
-        }
-    }
-    if (currNode->_right != nullptr) {
-        if (abs(checkImbalance(currNode->_right)) > 1) {
-            currNode->_right = rebalance(currNode->_right);
-        }
-    }
-
-    checkAndRebalance(currNode->_right);
-
-    updateHeight(_root); // update size
-    int i = 0;
 }
 
 UNode *UTree::leftRotation(UNode *currNode) {
@@ -373,7 +330,6 @@ UNode *UTree::leftRotation(UNode *currNode) {
         UNode *childTwo = child->_left; // stays same
         UNode *childThree = child->_right; // stays same
     }
-
 
     parent->_left = grandParent;
 
@@ -394,12 +350,10 @@ UNode *UTree::rightRotation(UNode *currNode) {
 
     if (child != nullptr) {
         UNode *childZero = child->_left; // stays same
-        UNode *childOne = child->_right; //stays same
+        UNode *childOne = child->_right; // stays same
     }
     UNode *childTwo = parent->_right;
     UNode *childThree = grandParent->_right; // stays same
-
-
 
     parent->_right = grandParent;
 
@@ -412,15 +366,3 @@ UNode *UTree::rightRotation(UNode *currNode) {
 
     return parent;
 }
-
-
-
-
-
-
-
-
-//----------------
-// TODO: make sure my traversals are in order
-// TODO: fix left pointer problem in children
-// delete memory

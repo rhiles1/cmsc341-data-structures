@@ -3,4 +3,4 @@ project(proj2_attempt3)
 
 set(CMAKE_CXX_STANDARD 14)
 
-add_executable(proj2_attempt3 driver.cpp utree.cpp dtree.cpp)
+add_executable(proj2_attempt3 mytest.cpp utree.cpp dtree.cpp)

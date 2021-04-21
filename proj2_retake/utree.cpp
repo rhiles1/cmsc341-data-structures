@@ -11,7 +11,7 @@
  * Destructor, deletes all dynamic memory.
  */
 UTree::~UTree() {
-
+ // TODO: Destructor
 }
 
 /**

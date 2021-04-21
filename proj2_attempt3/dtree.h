@@ -127,17 +127,15 @@ public:
     DTree& operator=(const DTree& rhs);
 
     /* IMPLEMENT: Basic operations */
-
     bool insert(Account newAcct);
     bool remove(int disc, DNode*& removed);
     DNode* retrieve(int disc);
-    void clear(DNode * currNode);
+    void clear();
     void printAccounts() const;
     void dump() const {dump(_root);}
     void dump(DNode* node) const;
 
     /* IMPLEMENT: "Helper" functions */
-
     int getNumUsers() const;
     string getUsername() const {return _root->getUsername();}
     void updateSize(DNode* node);
@@ -150,9 +148,10 @@ private:
 
     /* IMPLEMENT (optional): any additional helper functions here */
     DNode * insertHelper(DNode * currNode, Account newAccount);
-    int populateArray(DNode * currNode, DNode ** nodeArray, int currIndex);
+    int populateOrderedArray(DNode * currNode, DNode ** nodeArray, int currIndex);
     DNode * rebalanceReInsert(int lower, int upper, DNode **array);
     DNode * retrieveHelper(int disc, DNode *currNode);
     void assignmentOperatorHelper(DNode *& currNodeLHS, DNode * currNodeRHS);
     void printAccountsHelper(DNode * currNode) const;
+    void clearHelper(DNode * currNode);
 };

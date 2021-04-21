@@ -157,7 +157,8 @@ public:
     DNode* retrieveHelper(int disc, DNode* currNode);
     int getNumUsersHelper(DNode * currNode, int currCount);
     int popNode(DNode * currNode, DNode **& tempArray, int currIndex);
-    void rebalanceReInsert(int index, int size, DNode ** array, int arraySize);
-    void rebalanceHelper(DNode*& node);
+    DNode * rebalanceHelper(DNode*& node);
     void vacantHelper(DNode* node);
+    void rebalanceReInsert(int index, int size, DNode ** array, int arraySize);
+
 };

@@ -151,7 +151,7 @@ public:
 
     //----------------
 
-private:
+// private:
     DNode* _root;
 
     /* IMPLEMENT (optional): any additional helper functions here */
@@ -160,5 +160,6 @@ private:
     void checkAndReBalance(DNode * currNode);
     int popNode(DNode * currNode, DNode **& tempArray, int currIndex);
     void rebalanceReInsert(int lower, int upper, DNode ** array, int arraySize, DNode*& nodeParent);
-
+    DNode* retrieveHelper(int disc, DNode* currNode);
+    DNode * inOrderReturn(DNode * currNode);
 };
