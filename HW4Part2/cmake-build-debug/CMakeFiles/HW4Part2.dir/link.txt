@@ -1,0 +1,1 @@
+/usr/bin/c++  -g   CMakeFiles/HW4Part2.dir/main.cpp.o  -o HW4Part2 

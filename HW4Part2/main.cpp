@@ -6,6 +6,10 @@ class Hashtable;
 template<class K, class V>
 class Node {
 public:
+    Node() {
+
+    }
+
     Node(K mKey, V mValue) : m_key(mKey), m_value(mValue) {
         m_next = nullptr;
     }
@@ -21,6 +25,12 @@ template<class K, class V>
 class Hashtable {
 public:
     //Implement a constructor (the signature is tricky!)
+
+    Hashtable(int (*hashFunction)(int)) {
+        hash = hashFunction;
+        m_size = 0;
+        m_table = new Node<K, V> *[m_capacity];
+    }
 
     ~Hashtable() {
         // Implement me!
@@ -60,6 +70,18 @@ public:
 
     void put(K key, V value) {
         // Implement me!
+        int index = hash(key) % m_capacity;
+
+        Node<K, V> *currNode = m_table[index];
+        if (currNode == nullptr) { // insert case
+            currNode = new Node<K, V>(key, value);
+        } else { // collision case
+            while (currNode->m_next != nullptr) {
+                currNode = currNode->m_next;
+            }
+            currNode->m_next = new Node<K, V>(key, value);
+        }
+
     }
 
     V get(K key) {
