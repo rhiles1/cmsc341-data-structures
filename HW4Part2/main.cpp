@@ -6,10 +6,6 @@ class Hashtable;
 template<class K, class V>
 class Node {
 public:
-    Node() {
-
-    }
-
     Node(K mKey, V mValue) : m_key(mKey), m_value(mValue) {
         m_next = nullptr;
     }
@@ -25,15 +21,25 @@ template<class K, class V>
 class Hashtable {
 public:
     //Implement a constructor (the signature is tricky!)
-
-    Hashtable(int (*hashFunction)(int)) {
-        hash = hashFunction;
+    Hashtable<K, V>(int (*f)(int)) {
+        hash = f;
         m_size = 0;
-        m_table = new Node<K, V> *[m_capacity];
+        m_table = new Node<K, V> *[m_capacity]{nullptr};
     }
 
     ~Hashtable() {
         // Implement me!
+        for (int i = 0; i < m_capacity; ++i) {
+            Node<K, V> *currNode = m_table[i];
+            Node<K, V> *next = currNode;
+            while (currNode != nullptr) {
+                next = currNode->m_next;
+                delete currNode;
+                currNode = next;
+            }
+        }
+
+        delete[] m_table;
     }
 
     void rehash() {
@@ -73,19 +79,31 @@ public:
         int index = hash(key) % m_capacity;
 
         Node<K, V> *currNode = m_table[index];
-        if (currNode == nullptr) { // insert case
-            currNode = new Node<K, V>(key, value);
-        } else { // collision case
+        if (currNode == nullptr) {
+            m_table[index] = new Node<K, V>(key, value);
+        } else {
             while (currNode->m_next != nullptr) {
                 currNode = currNode->m_next;
             }
             currNode->m_next = new Node<K, V>(key, value);
         }
+        m_size++;
 
+        if (((float) m_size / m_capacity) > 0.9) {
+            rehash();
+        }
     }
 
     V get(K key) {
         // Implement me!
+        int index = hash(key) % m_capacity;
+        Node<K, V> *currNode = m_table[index];
+        while (currNode->m_key != key) {
+            currNode = currNode->m_next;
+            if (currNode == nullptr)
+                throw std::overflow_error("Key doesn't exist!");
+        }
+        return currNode->m_value;
     }
 
 private:
@@ -95,6 +113,7 @@ private:
     int m_capacity = 11;
     Node<K, V> **m_table;
 };
+
 
 int hash(int key) {
     return std::abs(key * 198172343 + 23423452);
