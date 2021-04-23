@@ -21,9 +21,9 @@ void Heap::enqueue(int key) {
     m_heap[index] = key;
     m_size++;
 
-    while (index != 0 && m_heap[getParent(index)] > m_heap[index]) {
-        swap(m_heap[index], m_heap[getParent(index)]);
-        index = getParent(index);
+    while (index != 0 && m_heap[getParentIndex(index)] > m_heap[index]) {
+        swap(m_heap[index], m_heap[getParentIndex(index)]);
+        index = getParentIndex(index);
     }
 }
 
@@ -37,36 +37,40 @@ int Heap::dequeue() {
 
     int rootValue = m_heap[0];
     m_heap[0] = m_heap[m_size - 1];
+    m_heap[m_size] = 0;
     m_size--;
-    heapify(0);
+    heapify(0); // re-balances upon dequeue
 
     return rootValue;
 }
 
-void Heap::heapify(int index) {
-    int left = getLeft(index);
-    int right = getRight(index);
+void Heap::heapify(int currIndex) {
+    int leftIndex = getLeftChildIndex(currIndex);
+    int rightIndex = getRightChildIndex(currIndex);
+    int smallestIndex = currIndex;
 
-    int smallest = index;
-
-    if (left < m_size && m_heap[left] < m_heap[index])
-        smallest = left;
-    if (right < m_size && m_heap[right] < m_heap[smallest])
-        smallest = right;
-    if (smallest != index) {
-        swap(m_heap[index], m_heap[smallest]);
-        heapify(smallest);
+    if (leftIndex < m_size && m_heap[leftIndex] < m_heap[currIndex])
+        smallestIndex = leftIndex;
+    if (rightIndex < m_size && m_heap[rightIndex] < m_heap[smallestIndex])
+        smallestIndex = rightIndex;
+    if (smallestIndex != currIndex) {
+        swap(m_heap[currIndex], m_heap[smallestIndex]);
+        heapify(smallestIndex);
     }
 }
 
-int Heap::getParent(int i) {
+int Heap::getParentIndex(int i) {
     return (i - 1) / 2;
 }
 
-int Heap::getLeft(int i) {
+int Heap::getLeftChildIndex(int i) {
     return (2 * i + 1);
 }
 
-int Heap::getRight(int i) {
+int Heap::getRightChildIndex(int i) {
     return (2 * i + 2);
+}
+
+int Heap::getSize() {
+    return m_size;
 }

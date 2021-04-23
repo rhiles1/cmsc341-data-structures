@@ -12,7 +12,7 @@ int main() {
     h.enqueue(4);
     h.enqueue(45);
 
-    int size = h.m_size;
+    int size = h.getSize();
     for (int i = 0; i < size; ++i) {
         cout << h.dequeue() << " ";
     }
