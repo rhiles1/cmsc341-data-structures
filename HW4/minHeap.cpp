@@ -30,6 +30,7 @@ void Heap::enqueue(int key) {
 int Heap::dequeue() {
     if (m_size <= 0)
         throw underflow_error("generic error message goes here");
+
     if (m_size == 1) {
         m_size--;
         return m_heap[0];
@@ -44,7 +45,7 @@ int Heap::dequeue() {
     return rootValue;
 }
 
-void Heap::heapify(int currIndex) {
+void Heap::heapify(int currIndex) { // ensures heap property is maintained
     int leftIndex = getLeftChildIndex(currIndex);
     int rightIndex = getRightChildIndex(currIndex);
     int smallestIndex = currIndex;
@@ -53,24 +54,24 @@ void Heap::heapify(int currIndex) {
         smallestIndex = leftIndex;
     if (rightIndex < m_size && m_heap[rightIndex] < m_heap[smallestIndex])
         smallestIndex = rightIndex;
-    if (smallestIndex != currIndex) {
+    if (smallestIndex != currIndex) { // ensure the index with the smallest value is the 'parent' (i.e. enforces min heap property)
         swap(m_heap[currIndex], m_heap[smallestIndex]);
         heapify(smallestIndex);
     }
 }
 
-int Heap::getParentIndex(int i) {
+int Heap::getParentIndex(int i) { // parent index getter
     return (i - 1) / 2;
 }
 
-int Heap::getLeftChildIndex(int i) {
+int Heap::getLeftChildIndex(int i) { // left child index getter
     return (2 * i + 1);
 }
 
-int Heap::getRightChildIndex(int i) {
+int Heap::getRightChildIndex(int i) { // right child index getter
     return (2 * i + 2);
 }
 
-int Heap::getSize() {
+int Heap::getSize() { // size getter
     return m_size;
 }

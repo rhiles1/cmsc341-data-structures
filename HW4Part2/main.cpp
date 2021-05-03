@@ -114,7 +114,6 @@ private:
     Node<K, V> **m_table;
 };
 
-
 int hash(int key) {
     return std::abs(key * 198172343 + 23423452);
 }
