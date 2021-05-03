@@ -19,16 +19,14 @@ private:
 
 template<class K, class V>
 class Hashtable {
-public:
-    //Implement a constructor (the signature is tricky!)
+public: //Implement a constructor (the signature is tricky!)
     Hashtable<K, V>(int (*f)(int)) {
         hash = f;
         m_size = 0;
         m_table = new Node<K, V> *[m_capacity]{nullptr};
     }
 
-    ~Hashtable() {
-        // Implement me!
+    ~Hashtable() { // Implement me!
         for (int i = 0; i < m_capacity; ++i) {
             Node<K, V> *currNode = m_table[i];
             Node<K, V> *next = currNode;
@@ -74,8 +72,7 @@ public:
         delete[] tempArray;
     }
 
-    void put(K key, V value) {
-        // Implement me!
+    void put(K key, V value) { // Implement me!
         int index = hash(key) % m_capacity;
 
         Node<K, V> *currNode = m_table[index];
@@ -94,8 +91,7 @@ public:
         }
     }
 
-    V get(K key) {
-        // Implement me!
+    V get(K key) { // Implement me!
         int index = hash(key) % m_capacity;
         Node<K, V> *currNode = m_table[index];
         while (currNode->m_key != key) {

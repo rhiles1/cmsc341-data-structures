@@ -50,9 +50,9 @@ void Heap::heapify(int currIndex) { // ensures heap property is maintained
     int rightIndex = getRightChildIndex(currIndex);
     int smallestIndex = currIndex;
 
-    if (leftIndex < m_size && m_heap[leftIndex] < m_heap[currIndex])
+    if (m_heap[leftIndex] < m_heap[currIndex] && leftIndex < m_size)
         smallestIndex = leftIndex;
-    if (rightIndex < m_size && m_heap[rightIndex] < m_heap[smallestIndex])
+    if (m_heap[rightIndex] < m_heap[smallestIndex] && rightIndex < m_size)
         smallestIndex = rightIndex;
     if (smallestIndex != currIndex) { // ensure the index with the smallest value is the 'parent' (i.e. enforces min heap property)
         swap(m_heap[currIndex], m_heap[smallestIndex]);
