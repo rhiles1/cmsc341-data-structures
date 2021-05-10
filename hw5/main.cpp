@@ -15,12 +15,36 @@ public:
     }
 
     int unionSets(int set1, int set2) {
-        // neeeds to support union by rank
-        // array index is the "node" array value @ index is the pointer.  when pointer < -1 it's the size/height/rank of that disjoint set
+        // returns the name of the new set resulting from the union
+        // does union by rank on the HEIGHT
+        // team merge operation
+        // bigger team absorbs smaller team
+        int setOne = find(set1);
+        int setTwo = find(set2);
+        if (setOne == setTwo)
+            return 0;
+
+        if (array[setOne] < array[setTwo]) { // set one bigger case
+            array[setTwo] = setOne; // points to new array index
+        } else if (array[setOne] > array[setTwo]) { // set two bigger case
+            array[setOne] = setTwo; // points to new array index
+        } else { // equals case (worst case)
+            array[setOne]--; // updates new team height
+            array[setTwo] = setOne; // points to new array index
+        }
+        int p = 0;
     }
 
     int find(int item) {
-        // needs to support path compression
+        // implement me
+        // takes an item and tells you what set it's in
+        // set name is the index of the team leader
+
+        if (array[item] < 0) { // base case
+            return item; // returns index
+        } else {
+            return array[item] = find(array[item]); // recursively finds by parent
+        }
     }
 
     void dump() {
@@ -54,5 +78,15 @@ int main() {
     }
     cout << "Dump 3: " << endl;
     set.dump();
-    return 0;
+
+
+    // #2
+    DisjointSet set2;
+    for (int i = 0; i < 4; ++i) {
+        set2.makeSet();
+    }
+    for (int i = 1; i < 4; ++i) {
+        set2.unionSets(0, i);
+    }
+    set2.dump();
 }
