@@ -21,6 +21,7 @@ public:
         // bigger team absorbs smaller team
         int setOne = find(set1);
         int setTwo = find(set2);
+
         if (setOne == setTwo)
             return 0;
 
@@ -29,10 +30,9 @@ public:
         } else if (array[setOne] > array[setTwo]) { // set two bigger case
             array[setOne] = setTwo; // points to new array index
         } else { // equals case (worst case)
-            array[setOne]--; // updates new team height
-            array[setTwo] = setOne; // points to new array index
+            array[setTwo]--; // updates new team height
+            array[setOne] = setTwo; // points to new array index
         }
-        int p = 0;
     }
 
     int find(int item) {
@@ -58,6 +58,7 @@ private:
 };
 
 int main() {
+    // Initial tests
     DisjointSet set;
     for (int i = 0; i < 16; ++i) {
         set.makeSet();
@@ -90,3 +91,10 @@ int main() {
     }
     set2.dump();
 }
+
+// seg fault
+// 1. wild pointer dereference
+// 2. nullptr
+// 3. dangling pointer dereference
+// 4. 'manually created' wild point ex. int * ptr = 72398728937;
+// 5. array access issues (out of bounds)
