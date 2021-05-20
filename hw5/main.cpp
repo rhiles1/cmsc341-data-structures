@@ -67,19 +67,21 @@ int main() {
     set.dump();
     for (int i = 0; i < 16; ++i) {
         if (i < 14) {
-            set.unionSets(i, i + 2);
+            set.unionSets(i, i+2);
         }
     }
     cout << "Dump 2: " << endl;
     set.dump();
     for (int i = 0; i < 16; ++i) {
         if (i < 14) {
-            set.unionSets(i, i + 1);
+            set.unionSets(i, i+1);
         }
     }
     cout << "Dump 3: " << endl;
     set.dump();
-
+    set.find(0);
+    cout << "Final dump!" << endl;
+    set.dump();
 
     // #2
     DisjointSet set2;

@@ -84,7 +84,7 @@
 				</MakeCommands>
 			</Target>
 		</Build>
-		<Unit filename="/mnt/c/Users/rhile/Desktop/341spring21/ExamOne/partThree.cpp">
+		<Unit filename="/mnt/c/Users/rhile/Desktop/341spring21/ExamOne/finalExamPartThree.cpp">
 			<Option target="ExamOne"/>
 		</Unit>
 		<Unit filename="/mnt/c/Users/rhile/Desktop/341spring21/ExamOne/CMakeLists.txt">

@@ -3,4 +3,4 @@ project(ExamOne)
 
 set(CMAKE_CXX_STANDARD 14)
 
-add_executable(ExamOne partThree.cpp)
+add_executable(ExamOne finalExamPartThree.cpp)

@@ -143,32 +143,32 @@ ExamOne/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExamOne.dir/build.make CMakeFiles/ExamOne.dir/build
 .PHONY : ExamOne/fast
 
-partThree.o: partThree.cpp.o
+finalExamPartThree.o: finalExamPartThree.cpp.o
 
-.PHONY : partThree.o
+.PHONY : finalExamPartThree.o
 
 # target to build an object file
-partThree.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExamOne.dir/build.make CMakeFiles/ExamOne.dir/partThree.cpp.o
-.PHONY : partThree.cpp.o
+finalExamPartThree.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExamOne.dir/build.make CMakeFiles/ExamOne.dir/finalExamPartThree.cpp.o
+.PHONY : finalExamPartThree.cpp.o
 
-partThree.i: partThree.cpp.i
+finalExamPartThree.i: finalExamPartThree.cpp.i
 
-.PHONY : partThree.i
+.PHONY : finalExamPartThree.i
 
 # target to preprocess a source file
-partThree.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExamOne.dir/build.make CMakeFiles/ExamOne.dir/partThree.cpp.i
-.PHONY : partThree.cpp.i
+finalExamPartThree.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExamOne.dir/build.make CMakeFiles/ExamOne.dir/finalExamPartThree.cpp.i
+.PHONY : finalExamPartThree.cpp.i
 
-partThree.s: partThree.cpp.s
+finalExamPartThree.s: finalExamPartThree.cpp.s
 
-.PHONY : partThree.s
+.PHONY : finalExamPartThree.s
 
 # target to generate assembly for a file
-partThree.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExamOne.dir/build.make CMakeFiles/ExamOne.dir/partThree.cpp.s
-.PHONY : partThree.cpp.s
+finalExamPartThree.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExamOne.dir/build.make CMakeFiles/ExamOne.dir/finalExamPartThree.cpp.s
+.PHONY : finalExamPartThree.cpp.s
 
 # Help Target
 help:
@@ -179,9 +179,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... ExamOne"
-	@echo "... partThree.o"
-	@echo "... partThree.i"
-	@echo "... partThree.s"
+	@echo "... finalExamPartThree.o"
+	@echo "... finalExamPartThree.i"
+	@echo "... finalExamPartThree.s"
 .PHONY : help
 
 
